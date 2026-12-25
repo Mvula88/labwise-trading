@@ -68,69 +68,89 @@
         </div>
     </nav>
 
-    <!-- Catalogue header: slim, so products show on first load -->
-    <header class="cat-header cat-header--compact">
-        <div class="container cat-bar">
-            <div class="cat-bar-title">
-                <h1>Product catalogue</h1>
-                <p><strong id="totalCount">5,400+</strong> products · price on request · <a href="catalogue-print.html">Printable PDF</a></p>
-            </div>
-            <div class="cat-bar-search" role="search">
-                <label for="searchInput" class="visually-hidden">Search the catalogue</label>
-                <div class="cat-search-row">
-                    <div class="cat-search-wrap">
-                        <svg class="cat-search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <path d="M21 21l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                        <input type="search" id="searchInput" placeholder="Search products, brands, sizes or codes, e.g. beaker 250, pH meter" autocomplete="off">
-                        <button type="button" class="cat-search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
-                    </div>
-                    <button type="button" class="cat-search-btn" id="searchBtn">Search</button>
+    <!-- Search band -->
+    <header class="lwc-band">
+        <div class="lwc-wrap">
+            <div class="lwc-band-top">
+                <div>
+                    <h1 class="lwc-title">Product catalogue</h1>
+                    <p class="lwc-sub"><span id="totalCount">5,397</span> items · prices on request · <a href="catalogue-print.html">Printable PDF</a></p>
                 </div>
+                <label class="lwc-stock" id="stockToggle" hidden><input type="checkbox" id="stockOnly"> In stock in Namibia only</label>
+            </div>
+            <div class="lwc-search" role="search">
+                <label for="searchInput" class="visually-hidden">Search the catalogue</label>
+                <svg class="lwc-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="search" id="searchInput" placeholder="Search by name, size or code, e.g. beaker 250, LWCH001" autocomplete="off">
+                <button type="button" class="lwc-search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
+                <button type="button" class="lwc-search-btn" id="searchBtn">Search</button>
+            </div>
+            <div class="lwc-popular">
+                <span>Popular:</span>
+                <button type="button" data-pop-cat="Microscopes">Microscopes</button>
+                <button type="button" data-pop-q="beaker">Beakers</button>
+                <button type="button" data-pop-q="skeleton">Skeleton models</button>
+                <button type="button" data-pop-q="litmus">Litmus paper</button>
+                <button type="button" data-pop-q="goggles">Safety goggles</button>
             </div>
         </div>
     </header>
 
-    <!-- Catalogue: category sidebar + product grid -->
-    <main class="cat-main">
-        <div class="container cat-layout">
-            <aside class="cat-sidebar" aria-label="Filter by category">
-                <h2 class="cat-sidebar-title">Categories</h2>
-                <ul class="cat-side-list" id="categoryList">
-                    <!-- injected by JS -->
-                </ul>
+    <!-- Categories + products + your list -->
+    <main class="cat-main lwc-main">
+        <div class="lwc-wrap lwc-layout">
+            <aside class="lwc-side" aria-label="Filter by category">
+                <div id="categoryList"><!-- injected by JS --></div>
             </aside>
 
-            <div class="cat-content">
-                <div class="cat-content-bar">
-                    <div class="cat-result-meta" id="resultMeta" aria-live="polite"></div>
-                    <div class="cat-toolbar-right">
-                        <select id="categorySelect" class="cat-sort cat-cat-select" aria-label="Category"></select>
-                        <label class="cat-sort-label" for="sortSelect">Sort</label>
-                        <div class="cat-sort-wrap">
-                            <select id="sortSelect" class="cat-sort">
-                                <option value="name-asc">Name A → Z</option>
-                                <option value="name-desc">Name Z → A</option>
-                                <option value="category">Category</option>
-                            </select>
-                        </div>
+            <div class="lwc-content">
+                <div class="lwc-bar">
+                    <div class="lwc-meta" id="resultMeta" aria-live="polite"></div>
+                    <div class="lwc-bar-right">
+                        <select id="categorySelect" class="lwc-select lwc-cat-select" aria-label="Category"></select>
+                        <label class="lwc-sort-label" for="sortSelect">Sort</label>
+                        <select id="sortSelect" class="lwc-select">
+                            <option value="name-asc">Name A → Z</option>
+                            <option value="name-desc">Name Z → A</option>
+                            <option value="category">Category</option>
+                        </select>
                     </div>
                 </div>
                 <div class="cat-notice" id="searchNotice" hidden aria-live="polite"></div>
-                <div class="cat-grid-products" id="productGrid">
-                    <!-- skeleton while loading -->
+                <div class="lwc-grid" id="productGrid">
                     <div class="cat-loading">Loading the catalogue…</div>
                 </div>
-                <button class="btn-ghost cat-more" id="moreBtn" hidden>Show more</button>
+                <button class="lwc-more" id="moreBtn" hidden>Show more items</button>
                 <div class="cat-empty" id="emptyState" hidden>
                     <h3>No products match that.</h3>
                     <p>Try a different search term, or clear the filter to see everything.</p>
                     <button class="btn-ghost" id="clearFilters">Clear filters</button>
                 </div>
             </div>
+
+            <aside class="lwc-list" id="your-list" aria-label="Your list">
+                <div class="lwc-list-head">
+                    <h2>Your list</h2>
+                    <span id="listCount">0 items</span>
+                    <button type="button" class="lwc-list-close" id="listClose" aria-label="Close your list">×</button>
+                </div>
+                <div class="lwc-list-body" id="listBody"></div>
+                <div class="lwc-list-foot">
+                    <label for="listNote" class="lwc-note-label">Anything not in the catalogue?</label>
+                    <textarea id="listNote" rows="2" placeholder="e.g. 20 dissecting kits, needed by 15 January"></textarea>
+                    <button type="button" class="lwc-send" id="quoteSend">Send list for a quote</button>
+                    <p class="lwc-list-hint">Itemised prices within one business day. Or send it by <a href="#" id="quoteWhatsApp">WhatsApp</a>.</p>
+                    <button type="button" class="lwc-clear" id="quoteClear" hidden>Clear list</button>
+                </div>
+            </aside>
         </div>
     </main>
+
+    <!-- Phone: bar that opens the list -->
+    <button type="button" class="lwc-listbar" id="listBar" hidden>
+        <span>Your list</span><strong id="listBarCount">0 items</strong><span class="lwc-listbar-go">View →</span>
+    </button>
+    <div class="lwc-backdrop" id="listBackdrop" hidden></div>
 
     <!-- Credits for freely licensed photos (filled by catalogue.js) -->
     <section class="cat-credits" id="photoCredits" hidden>
@@ -206,45 +226,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Quote drawer (floating cart) -->
-    <button class="quote-fab" id="quoteFab" aria-expanded="false" aria-controls="quoteDrawer" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2l2 12h12l2-9H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="quote-fab-label">Quote</span>
-        <span class="quote-fab-count" id="quoteFabCount">0</span>
-    </button>
-
-    <aside class="quote-drawer" id="quoteDrawer" aria-hidden="true" aria-label="Your quote builder">
-        <div class="quote-drawer-head">
-            <div>
-                <h3>Your quote</h3>
-                <p class="quote-drawer-sub" id="quoteSubcount">0 items</p>
-            </div>
-            <button class="quote-drawer-close" id="quoteDrawerClose" aria-label="Close quote builder">×</button>
-        </div>
-
-        <div class="quote-drawer-body" id="quoteDrawerBody">
-            <div class="quote-empty">
-                <p>Your quote is empty.</p>
-                <p class="quote-empty-hint">Add items from the catalogue and we'll bundle them into a single quote request.</p>
-            </div>
-        </div>
-
-        <div class="quote-drawer-foot">
-            <div class="quote-totals">
-                <div class="quote-total-row">
-                    <span>Items</span>
-                    <strong id="quoteTotalItems">0</strong>
-                </div>
-                <p class="quote-total-note">Pricing confirmed in your quotation. We'll respond within one business day.</p>
-            </div>
-
-            <button class="btn-primary btn-full" id="quoteSend">Send quote request →</button>
-            <button class="btn-ghost btn-full" id="quoteClear">Clear quote</button>
-        </div>
-    </aside>
-
-    <div class="quote-drawer-backdrop" id="quoteDrawerBackdrop" hidden></div>
 
     <!-- Size picker for on-order items -->
     <dialog class="variant-dialog" id="variantDialog" aria-labelledby="variantTitle">

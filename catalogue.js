@@ -68,6 +68,8 @@
         searchTerm: '',
         sort: 'name-asc',
         limit: PAGE_SIZE,
+        stockOnly: false,
+        showAllRange: false,
         cart: new Map()        // sku → { product, qty }
     };
 
@@ -92,16 +94,16 @@
     const catCountEl     = $('#catCount');
     const footerCategoriesEl = $('#footerCategories');
 
-    const fab            = $('#quoteFab');
-    const fabCount       = $('#quoteFabCount');
-    const drawer         = $('#quoteDrawer');
-    const drawerBackdrop = $('#quoteDrawerBackdrop');
-    const drawerClose    = $('#quoteDrawerClose');
-    const drawerBody     = $('#quoteDrawerBody');
-    const subcount       = $('#quoteSubcount');
-    const totalItems     = $('#quoteTotalItems');
+    const listPanel      = $('#your-list');
+    const listBody       = $('#listBody');
+    const listCountEl    = $('#listCount');
+    const listBar        = $('#listBar');
+    const listBarCount   = $('#listBarCount');
+    const listBackdrop   = $('#listBackdrop');
+    const listNote       = $('#listNote');
     const btnSend        = $('#quoteSend');
     const btnClearQuote  = $('#quoteClear');
+    const stockOnlyEl    = $('#stockOnly');
 
     const dialog         = $('#variantDialog');
     const dialogBody     = $('#variantBody');
@@ -278,7 +280,8 @@
     function getVisible () {
         const { ts, list } = searchMatches();
         const cat = state.activeCategory;
-        const visible = cat === 'all' ? list.slice() : list.filter(p => p.category === cat);
+        let visible = cat === 'all' ? list.slice() : list.filter(p => p.category === cat);
+        if (state.stockOnly && hasStockList()) visible = visible.filter(isInStock);
         const byName = (a, b) => a.name.localeCompare(b.name);
         // titles containing every search word first, then items in stock
         const rank = p => (ts.length && matchesAll(p._title, ts) ? 0 : 2) + (hasStockList() && isInStock(p) ? 0 : 1);
@@ -315,31 +318,38 @@
     function renderCategories (matched) {
         const counts = new Map();
         matched.forEach(p => counts.set(p.category, (counts.get(p.category) || 0) + 1));
-        const rows = [['all', 'All products', matched.length]]
-            .concat(state.categories.map(c => [c, c, counts.get(c) || 0]));
+        const base = new Set(state.baseCategories);
+        const school = state.baseCategories.filter(c => state.categories.includes(c));
+        // laboratory range: biggest first, top 8 unless "show all"
+        const lab = state.categories.filter(c => !base.has(c))
+            .sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0) || a.localeCompare(b));
+        const active = state.activeCategory;
+        const labShown = state.showAllRange || lab.indexOf(active) >= 8 ? lab : lab.slice(0, 8);
 
-        categoryList.innerHTML = rows.map(([key, label, n]) => {
-            const active = state.activeCategory === key;
-            const color = key === 'all' ? 'var(--ink)' : meta(key).color;
-            return `<li>
-                <button class="cat-side-item${active ? ' active' : ''}${n ? '' : ' is-empty'}" data-cat="${escapeHtml(key)}" style="--chip:${color}">
-                    <span class="cat-chip-dot"></span>
-                    <span class="cat-side-name">${escapeHtml(label)}</span>
-                    <span class="cat-side-count">${fmt(n)}</span>
-                </button>
-            </li>`;
-        }).join('');
-        categorySelect.innerHTML = rows.map(([key, label, n]) =>
-            `<option value="${escapeHtml(key)}"${state.activeCategory === key ? ' selected' : ''}>${escapeHtml(label)} (${fmt(n)})</option>`
+        const row = (key, label, n) => `<li><button class="lwc-cat${active === key ? ' active' : ''}${n ? '' : ' is-empty'}" data-cat="${escapeHtml(key)}">
+                <span>${escapeHtml(label)}</span><span class="lwc-cat-n">${fmt(n)}</span></button></li>`;
+        let html = `<h2 class="lwc-side-title">School science</h2><ul class="lwc-cats">
+            ${row('all', 'All items', matched.length)}
+            ${school.map(c => row(c, c, counts.get(c) || 0)).join('')}</ul>`;
+        if (lab.length) {
+            html += `<h2 class="lwc-side-title lwc-side-title--2">Laboratory range</h2><ul class="lwc-cats">
+                ${labShown.map(c => row(c, c, counts.get(c) || 0)).join('')}</ul>`;
+            if (lab.length > 8) html += `<button class="lwc-showall" data-showall>${labShown.length < lab.length ? `Show all ${lab.length} →` : 'Show fewer'}</button>`;
+        } else if (!state.rangeLoaded) {
+            html += `<h2 class="lwc-side-title lwc-side-title--2">Laboratory range</h2><p class="lwc-side-loading">Loading…</p>`;
+        }
+        categoryList.innerHTML = html;
+
+        const opts = [['all', 'All items', matched.length]].concat(school.concat(lab).map(c => [c, c, counts.get(c) || 0]));
+        categorySelect.innerHTML = opts.map(([key, label, n]) =>
+            `<option value="${escapeHtml(key)}"${active === key ? ' selected' : ''}>${escapeHtml(label)} (${fmt(n)})</option>`
         ).join('');
     }
 
     /* Bring the top of the results into view, just below the sticky bars,
        but only when the visitor has scrolled past it. */
     function scrollToResults () {
-        const bar = $('.cat-header--compact');
-        const offset = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().bottom + 12 : 90;
-        const top = $('.cat-main').getBoundingClientRect().top + window.pageYOffset - offset;
+        const top = $('.lwc-main').getBoundingClientRect().top + window.pageYOffset - 16;
         if (window.pageYOffset > top) window.scrollTo({ top, behavior: 'smooth' });
     }
 
@@ -349,6 +359,7 @@
         renderAll();
     }
     categoryList.addEventListener('click', e => {
+        if (e.target.closest('[data-showall]')) { state.showAllRange = !state.showAllRange; renderAll(); return; }
         const b = e.target.closest('[data-cat]');
         if (!b) return;
         setCategory(b.dataset.cat);
@@ -360,11 +371,12 @@
         const term = state.searchTerm.trim();
         const searching = ts.length > 0;
 
-        const bits = [`<strong>${fmt(visible.length)}</strong> product${visible.length === 1 ? '' : 's'}`];
-        if (state.activeCategory !== 'all') bits.push(`in <strong>${escapeHtml(state.activeCategory)}</strong>`);
+        const bits = [`<strong>${fmt(visible.length)}</strong> item${visible.length === 1 ? '' : 's'}`];
+        bits.push(state.activeCategory !== 'all' ? `in <strong>${escapeHtml(state.activeCategory)}</strong>` : (searching ? '' : 'in all categories'));
+        if (state.stockOnly && hasStockList()) bits.push('in stock');
         if (searching) bits.push(`matching <strong>“${escapeHtml(term)}”</strong>`);
         if (!state.rangeLoaded) bits.push('<span class="cat-meta-loading">loading the full range…</span>');
-        resultMeta.innerHTML = bits.join(' ');
+        resultMeta.innerHTML = bits.filter(Boolean).join(' ');
 
         renderNotice(searching, ts, term, visible);
         if (searching) scheduleSearchLog(term, visible.length, visible.filter(isInStock).length);
@@ -372,7 +384,7 @@
         grid.innerHTML = visible.slice(0, state.limit).map(cardHTML).join('');
         grid.hidden = !visible.length;
         moreBtn.hidden = visible.length <= state.limit;
-        moreBtn.textContent = `Show more (${fmt(visible.length - state.limit)} more)`;
+        moreBtn.textContent = `Show more items (${fmt(visible.length - state.limit)} more)`;
         emptyState.hidden = visible.length > 0 || searching || !state.rangeLoaded;
 
         wireImages(grid);
@@ -412,7 +424,7 @@
         }
         if (related.length) {
             html += `<div class="cat-notice-label"><span class="avail-dot avail-dot--stock"></span>In stock now</div>
-                     <div class="cat-grid-products cat-grid-products--related">${related.map(cardHTML).join('')}</div>`;
+                     <div class="lwc-grid lwc-grid--related">${related.map(cardHTML).join('')}</div>`;
         }
         html += `<div class="cat-notice-actions"><button class="btn-ghost cat-notice-request" data-request="${escapeHtml(term)}">Add “${escapeHtml(term)}” to my quote as a special request</button></div>`;
         notice.innerHTML = html;
@@ -440,45 +452,62 @@
             : `<div class="product-placeholder">${ICONS[m.icon] || ICONS.flask}</div>`;
     }
 
+    function specLine (p) {
+        const UNIT_RE = /\s(ml|l|µl|μl|mm|cm|m|g|kg|mg)$/i;
+        if (!p.variants) return p.spec || '';
+        const n = p.variants.length;
+        if (n < 2) return p.sub ? p.sub.split('/').pop() : '';
+        const bits = [];
+        const unit = (p.columns[0] || '').match(UNIT_RE);
+        if (unit) {
+            const nums = p.variants.map(v => parseFloat(String(v[1]).replace(',', '.'))).filter(x => !isNaN(x));
+            if (nums.length) {
+                const lo = Math.min(...nums), hi = Math.max(...nums);
+                bits.push(`${fmt(lo)}${hi > lo ? '–' + fmt(hi) : ''} ${unit[1]}`);
+            }
+        }
+        bits.push(`${n} sizes`);
+        return bits.join(' · ');
+    }
+    function listQty (p) {
+        return p.variants
+            ? p.variants.reduce((a, v) => a + (state.cart.has(v[0]) ? state.cart.get(v[0]).qty : 0), 0)
+            : (state.cart.has(p.sku) ? state.cart.get(p.sku).qty : 0);
+    }
+
     function cardHTML (p) {
         const m = meta(p.category);
         const sized = !!p.variants;
         const n = sized ? p.variants.length : 0;
-        const inCart = sized ? p.variants.some(v => state.cart.has(v[0])) : state.cart.has(p.sku);
-        const desc = sized ? (p.description || p.features.join('. ')) : p.description;
+        const qty = listQty(p);
         const stock = hasStockList() && isInStock(p);
         const open = sized ? ` data-open="${escapeHtml(p.sku)}"` : '';
+        const name = escapeHtml(p.name);
 
         let action;
-        if (!sized)      action = `<button class="product-add${inCart ? ' added' : ''}" data-sku="${escapeHtml(p.sku)}" aria-label="Add ${escapeHtml(p.name)} to quote">${inCart ? 'Added' : PLUS + ' Add to quote'}</button>`;
-        else if (n === 1) action = `<button class="product-add${inCart ? ' added' : ''}" data-variant="${escapeHtml(p.variants[0][0])}">${inCart ? 'Added' : PLUS + ' Add to quote'}</button>`;
-        else if (n > 1)   action = `<button class="product-add${inCart ? ' added' : ''}"${open}>${inCart ? 'Added' : 'Choose size'}</button>`;
-        else              action = `<button class="product-add"${open}>Details</button>`;
+        if (!sized && qty) action = `<div class="lwc-step" data-step="${escapeHtml(p.sku)}">
+                <button type="button" data-dec aria-label="One less">−</button><span>${qty} in your list</span><button type="button" data-inc aria-label="One more">+</button></div>`;
+        else if (!sized) action = `<button class="lwc-add" data-sku="${escapeHtml(p.sku)}" aria-label="Add ${name} to your list">Add to list</button>`;
+        else if (n === 1 && qty) action = `<div class="lwc-step" data-step="${escapeHtml(p.variants[0][0])}">
+                <button type="button" data-dec aria-label="One less">−</button><span>${qty} in your list</span><button type="button" data-inc aria-label="One more">+</button></div>`;
+        else if (n === 1) action = `<button class="lwc-add" data-variant="${escapeHtml(p.variants[0][0])}">Add to list</button>`;
+        else if (n > 1) action = `<button class="lwc-add${qty ? ' lwc-add--in' : ''}"${open}>${qty ? `${qty} in your list · change` : 'Choose size'}</button>`;
+        else action = `<button class="lwc-add"${open}>Details</button>`;
 
-        let spec = '';
-        if (!sized && p.spec) spec = `<div class="product-spec"><strong>Spec</strong>${escapeHtml(p.spec)}</div>`;
-        if (n > 1) spec = `<div class="product-spec"><strong>Options</strong>${n} sizes / types available</div>`;
-
+        const spec = specLine(p);
         return `
-            <article class="product-card${inCart ? ' in-quote' : ''}${sized ? ' product-card--sized' : ''}" style="--cat:${m.color}" data-sku="${escapeHtml(p.sku)}">
-                <div class="product-image" data-icon="${m.icon}"${open}>
+            <article class="lwc-card${qty ? ' in-list' : ''}" data-sku="${escapeHtml(p.sku)}">
+                <div class="lwc-card-img product-image" data-icon="${m.icon}"${open}>
                     ${imageHTML(p, m)}
-                    <span class="product-cat-badge">${escapeHtml(p.category)}</span>
-                    <span class="product-sku-tag">${escapeHtml(p.sku)}</span>
+                    ${stock ? '<span class="lwc-badge">In stock</span>' : ''}
                 </div>
-                <div class="product-body">
-                    <h3 class="product-name">${sized ? `<button class="product-name-btn"${open}>${escapeHtml(p.name)}</button>` : escapeHtml(p.name)}</h3>
-                    ${p.brand ? `<p class="product-brand">${escapeHtml(p.brand)}</p>` : ''}
-                    ${desc ? `<p class="product-desc">${escapeHtml(desc)}</p>` : ''}
-                    ${spec}
-                    <div class="product-foot">
-                        <div class="product-price">
-                            ${stock ? '<span class="avail-pill avail-pill--stock">In stock</span>' : ''}
-                            <span class="product-price-value">P.O.R</span>
-                            <span class="product-price-unit">Price on request${sized ? '' : ' · per ' + escapeHtml(p.unit)}</span>
-                        </div>
-                        ${action}
-                    </div>
+                <div class="lwc-card-body">
+                    <div class="lwc-card-top"><span>${escapeHtml(p.category)}</span><span class="lwc-sku">${escapeHtml(p.sku)}</span></div>
+                    <h3 class="lwc-card-name">${sized ? `<button class="product-name-btn"${open}>${name}</button>` : name}</h3>
+                    ${p.brand ? `<p class="lwc-brand">${escapeHtml(p.brand)}</p>` : ''}
+                    ${spec ? `<p class="lwc-spec">${escapeHtml(spec)}</p>` : ''}
+                    <p class="lwc-price">Price on request${!sized && p.unit && p.unit !== 'each' ? ' · per ' + escapeHtml(p.unit) : ''}</p>
+                    ${action}
                 </div>
             </article>
         `;
@@ -562,7 +591,15 @@
 
     /* Card clicks (delegated so re-renders don't need re-wiring) */
     function onGridClick (e) {
-        const add = e.target.closest('.product-add[data-sku]');
+        const step = e.target.closest('[data-step]');
+        if (step) {
+            const sku = step.dataset.step;
+            const entry = state.cart.get(sku);
+            if (e.target.closest('[data-inc]')) return addToCart(sku);
+            if (e.target.closest('[data-dec]') && entry) return entry.qty > 1 ? setQty(sku, entry.qty - 1) : removeFromCart(sku);
+            return;
+        }
+        const add = e.target.closest('button[data-sku]');
         if (add) return addToCart(add.dataset.sku);
         const v = e.target.closest('[data-variant]');
         if (v) return addToCart(v.dataset.variant);
@@ -607,10 +644,8 @@
         if (opts && opts.inDialog) {
             const v = state.variants.get(sku);
             if (v) renderDialogBody(v.product);
-            fab.hidden = false;
-        } else {
-            openDrawer();
         }
+        pulseList();
     }
     function addSpecialRequest (term) {
         const sku = 'REQUEST:' + norm(term).replace(/\s+/g, '-').slice(0, 40);
@@ -620,7 +655,7 @@
         }
         saveCart();
         renderCart();
-        openDrawer();
+        pulseList();
     }
     function setQty (sku, qty) {
         const entry = state.cart.get(sku);
@@ -628,6 +663,7 @@
         const n = Math.max(1, Math.floor(qty) || 1);
         entry.qty = n;
         saveCart();
+        renderAll();
         renderCart();
     }
     function removeFromCart (sku) {
@@ -661,120 +697,109 @@
     }
 
     /* --------------------------------------------------------------------
-       Render — cart / drawer
+       Render — your list (beside the products; a sheet on phones)
        -------------------------------------------------------------------- */
+    function itemsLabel (n) { return n === 1 ? '1 item' : `${fmt(n)} items`; }
+    function lineImage (sku) {
+        const p = state.items.find(x => x.sku === sku && !x.variants) || (state.variants.get(sku) || {}).product;
+        return p && p.imageUrl ? `<img src=".${escapeHtml(p.imageUrl)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+    }
     function renderCart () {
         const items = [...state.cart.values()];
-        const count = items.reduce((a, b) => a + b.qty, 0);
+        const n = items.length;   // lines, same number as the menu's "Your list" count
+        listCountEl.textContent = itemsLabel(n);
+        listBarCount.textContent = itemsLabel(n);
+        listBar.hidden = n === 0;
+        btnClearQuote.hidden = n === 0;
 
-        fabCount.textContent = count;
-        fab.hidden = count === 0 && !drawer.classList.contains('open');
-        subcount.textContent = count === 1 ? '1 item' : `${count} items`;
-        totalItems.textContent = count;
-        btnSend.disabled = count === 0;
-        btnSend.style.opacity = count === 0 ? '0.45' : '';
-        btnSend.style.pointerEvents = count === 0 ? 'none' : '';
-        btnClearQuote.style.display = count === 0 ? 'none' : '';
-
-        if (!items.length) {
-            drawerBody.innerHTML = `
-                <div class="quote-empty">
-                    <p>Your quote is empty.</p>
-                    <p class="quote-empty-hint">Add items from the catalogue and we'll bundle them into a single quote request.</p>
-                </div>
-            `;
+        if (!n) {
+            listBody.innerHTML = `<div class="lwc-list-empty">
+                <p><strong>Your list is empty.</strong></p>
+                <p>Add items from the catalogue and send them to us as one quote request. Nothing to pay online.</p></div>`;
             return;
         }
-
-        drawerBody.innerHTML = items.map(({ product, qty }) => {
-            const m = meta(product.category);
-            const stock = hasStockList() && state.inStock.has(product.sku) ? ' · <span class="avail-pill avail-pill--stock">In stock</span>' : '';
-            return `
-                <div class="quote-line" style="--cat:${m.color}" data-sku="${escapeHtml(product.sku)}">
-                    <div class="quote-line-bar"></div>
-                    <div class="quote-line-body">
-                        <div class="quote-line-name">${escapeHtml(product.name)}</div>
-                        <div class="quote-line-meta">${product.custom ? 'Special request' : escapeHtml(product.sku) + ' · ' + escapeHtml(product.category)}${stock} · per ${escapeHtml(product.unit)}</div>
-                        <div class="quote-qty">
-                            <button type="button" data-act="dec" aria-label="Decrease quantity">−</button>
-                            <input type="number" min="1" value="${qty}" data-act="qty" aria-label="Quantity">
-                            <button type="button" data-act="inc" aria-label="Increase quantity">+</button>
-                        </div>
-                    </div>
-                    <div class="quote-line-price">
-                        <span class="quote-line-por">P.O.R</span>
-                        <button type="button" class="quote-line-remove" data-act="remove">Remove</button>
-                    </div>
+        listBody.innerHTML = items.map(({ product, qty }) => `
+            <div class="lwc-line" data-sku="${escapeHtml(product.sku)}">
+                <div class="lwc-line-img">${product.custom ? '' : lineImage(product.sku)}</div>
+                <div class="lwc-line-text">
+                    <div class="lwc-line-name">${escapeHtml(product.name)}</div>
+                    <div class="lwc-line-sku">${product.custom ? 'Special request' : escapeHtml(product.sku)}${product.unit && product.unit !== 'each' ? ' · ' + escapeHtml(product.unit) : ''}</div>
+                    <button type="button" class="lwc-line-remove" data-act="remove">Remove</button>
                 </div>
-            `;
-        }).join('');
+                <label class="lwc-line-qty"><span class="visually-hidden">Quantity</span>×<input type="number" min="1" value="${qty}" data-act="qty"></label>
+            </div>`).join('');
+    }
+    listBody.addEventListener('click', e => {
+        const b = e.target.closest('[data-act="remove"]');
+        if (b) removeFromCart(b.closest('[data-sku]').dataset.sku);
+    });
+    listBody.addEventListener('change', e => {
+        if (e.target.dataset.act === 'qty') setQty(e.target.closest('[data-sku]').dataset.sku, +e.target.value);
+    });
 
-        drawerBody.querySelectorAll('.quote-line').forEach(line => {
-            const sku = line.dataset.sku;
-            const entry = state.cart.get(sku);
-            if (!entry) return;
-            line.querySelector('[data-act="dec"]').addEventListener('click', () => setQty(sku, entry.qty - 1));
-            line.querySelector('[data-act="inc"]').addEventListener('click', () => setQty(sku, entry.qty + 1));
-            line.querySelector('[data-act="qty"]').addEventListener('change', e => setQty(sku, +e.target.value));
-            line.querySelector('[data-act="remove"]').addEventListener('click', () => removeFromCart(sku));
-        });
+    function pulseList () {
+        listPanel.classList.remove('pulse');
+        void listPanel.offsetWidth;
+        listPanel.classList.add('pulse');
+        if (getComputedStyle(listBar).display !== 'none') {
+            listBar.classList.remove('pulse');
+            void listBar.offsetWidth;
+            listBar.classList.add('pulse');
+        }
     }
 
-    /* --------------------------------------------------------------------
-       Drawer open/close
-       -------------------------------------------------------------------- */
-    function openDrawer () {
-        drawer.classList.add('open');
-        drawer.setAttribute('aria-hidden', 'false');
-        drawerBackdrop.hidden = false;
-        fab.setAttribute('aria-expanded', 'true');
+    /* Phones and tablets: the list opens as a sheet from the bottom bar */
+    const isSheet = () => getComputedStyle(listPanel).position === 'fixed';
+    function openList () {
+        closeDialog();
+        if (!isSheet()) {
+            listPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        listPanel.classList.add('open');
+        listBackdrop.hidden = false;
         document.body.style.overflow = 'hidden';
     }
-    function closeDrawer () {
-        drawer.classList.remove('open');
-        drawer.setAttribute('aria-hidden', 'true');
-        drawerBackdrop.hidden = true;
-        fab.setAttribute('aria-expanded', 'false');
+    function closeList () {
+        listPanel.classList.remove('open');
+        listBackdrop.hidden = true;
         document.body.style.overflow = '';
-        if (state.cart.size === 0) fab.hidden = true;
     }
-    fab.addEventListener('click', () => { closeDialog(); openDrawer(); });
-    // catalogue.html#your-list (the "Your list" button in the menu) opens the quote list straight away
-    if (location.hash === '#your-list') openDrawer();
-    drawerClose.addEventListener('click', closeDrawer);
-    drawerBackdrop.addEventListener('click', closeDrawer);
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
-    });
+    window.LabwiseOpenList = openList;   // used by the menu's "Your list" button (script.js)
+    listBar.addEventListener('click', openList);
+    $('#listClose').addEventListener('click', closeList);
+    listBackdrop.addEventListener('click', closeList);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeList(); });
+    if (location.hash === '#your-list') setTimeout(openList, 300);
 
     btnClearQuote.addEventListener('click', () => {
         if (state.cart.size === 0) return;
-        if (confirm('Remove all items from your quote?')) clearCart();
+        if (confirm('Remove all items from your list?')) clearCart();
     });
 
     /* --------------------------------------------------------------------
        Send quote — open mailto with structured body
        -------------------------------------------------------------------- */
-    btnSend.addEventListener('click', () => {
+    function quoteText () {
         const items = [...state.cart.values()];
-        if (!items.length) return;
-
+        const note = listNote.value.trim();
         const lines = items.map(({ product, qty }) => product.custom
             ? `• ${product.name}\n  Qty: ${qty}  ·  not in the catalogue, please source`
-            : `• ${product.name}\n  SKU: ${product.sku}  ·  Qty: ${qty} × ${product.unit}  ·  ${product.category}`);
+            : `• ${product.name}\n  Code: ${product.sku}  ·  Qty: ${qty} × ${product.unit || 'each'}`);
+        if (note) lines.push(`• Not in the catalogue: ${note}`);
+        return { items, note, lines };
+    }
 
-        const totalCount = items.reduce((a, b) => a + b.qty, 0);
-        logDemand('quote', { items: items.map(({ product, qty }) => `${product.sku} x${qty}`).join(', ') });
+    btnSend.addEventListener('click', () => {
+        const { items, note, lines } = quoteText();
+        if (!items.length && !note) { listNote.focus(); return; }
+        logDemand('quote', { items: items.map(({ product, qty }) => `${product.sku} x${qty}`).join(', '), note });
 
         const body = `Hello Labwise,
 
-Please send me a formal quotation for the following items from your catalogue:
+Please send me a quotation for the following items:
 
 ${lines.join('\n\n')}
-
-────────────────────────────────────────
-Total items: ${totalCount}
-────────────────────────────────────────
 
 Please confirm pricing, availability and lead time.
 
@@ -783,12 +808,41 @@ Required by: [optional]
 Institution / Name: [please fill in]
 Phone: [please fill in]
 
-— Built from labwise-namibia.com/catalogue.html`;
+— Sent from labwise-namibia.com/catalogue.html`;
 
-        const subject = `Quote request — ${totalCount} item${totalCount === 1 ? '' : 's'} from catalogue`;
-        const mailto = `mailto:sales@labwise-namibia.com?cc=labwisetradingcc@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.location.href = mailto;
+        const subject = `Quote request — ${itemsLabel(items.length)} from the catalogue`;
+        window.location.href = `mailto:sales@labwise-namibia.com?cc=labwisetradingcc@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
+
+    $('#quoteWhatsApp').addEventListener('click', e => {
+        e.preventDefault();
+        const { items, note, lines } = quoteText();
+        const text = items.length || note
+            ? `Hello Labwise, please send me a quotation for:\n\n${lines.join('\n')}`
+            : 'Hello Labwise, I would like a quotation.';
+        window.open(`https://wa.me/264814401522?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+
+    /* Popular searches + in-stock filter */
+    document.querySelectorAll('[data-pop-q],[data-pop-cat]').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.popCat) {
+            searchInput.value = '';
+            state.searchTerm = '';
+            searchClear.hidden = true;
+            state.activeCategory = b.dataset.popCat;
+        } else {
+            searchInput.value = b.dataset.popQ;
+            state.searchTerm = b.dataset.popQ;
+            searchClear.hidden = false;
+            state.activeCategory = 'all';
+        }
+        state.limit = PAGE_SIZE;
+        renderAll();
+        scrollToResults();
+    }));
+    if (hasStockList()) $('#stockToggle').hidden = false;
+    if (window.matchMedia('(max-width: 560px)').matches) searchInput.placeholder = 'Search, e.g. beaker 250';
+    stockOnlyEl.addEventListener('change', () => { state.stockOnly = stockOnlyEl.checked; state.limit = PAGE_SIZE; renderAll(); });
 
     /* --------------------------------------------------------------------
        Search + sort wire

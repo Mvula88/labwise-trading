@@ -81,7 +81,7 @@
     /* --------------------------------------------------------------------
        "Your list" button in the menu: item count from the saved quote list
        (catalogue.js keeps it in localStorage). On the catalogue page the
-       button opens the quote drawer instead of reloading the page.
+       button opens the list panel instead of reloading the page.
        -------------------------------------------------------------------- */
     const LIST_KEY = 'labwise.quote.cart.v1';
     const updateListCount = () => {
@@ -95,12 +95,13 @@
     updateListCount();
     window.addEventListener('storage', e => { if (e.key === LIST_KEY) updateListCount(); });
     window.addEventListener('labwise:list', updateListCount);
-    const quoteFab = document.getElementById('quoteFab');
-    if (quoteFab) {
+    if (document.getElementById('your-list')) {
         document.querySelectorAll('.nav-list-btn').forEach(btn => btn.addEventListener('click', e => {
+            if (!window.LabwiseOpenList) return;
             e.preventDefault();
-            quoteFab.hidden = false;
-            quoteFab.click();
+            const menu = document.getElementById('navMenu');
+            if (menu && menu.classList.contains('active')) document.getElementById('mobileMenuToggle').click();
+            window.LabwiseOpenList();
         }));
     }
 
