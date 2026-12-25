@@ -79,6 +79,32 @@
     });
 
     /* --------------------------------------------------------------------
+       "Your list" button in the menu: item count from the saved quote list
+       (catalogue.js keeps it in localStorage). On the catalogue page the
+       button opens the quote drawer instead of reloading the page.
+       -------------------------------------------------------------------- */
+    const LIST_KEY = 'labwise.quote.cart.v1';
+    const updateListCount = () => {
+        let n = 0;
+        try { n = (JSON.parse(localStorage.getItem(LIST_KEY) || '[]') || []).length; } catch (_) {}
+        document.querySelectorAll('[data-list-count]').forEach(el => {
+            el.textContent = String(n);
+            el.hidden = n === 0;
+        });
+    };
+    updateListCount();
+    window.addEventListener('storage', e => { if (e.key === LIST_KEY) updateListCount(); });
+    window.addEventListener('labwise:list', updateListCount);
+    const quoteFab = document.getElementById('quoteFab');
+    if (quoteFab) {
+        document.querySelectorAll('.nav-list-btn').forEach(btn => btn.addEventListener('click', e => {
+            e.preventDefault();
+            quoteFab.hidden = false;
+            quoteFab.click();
+        }));
+    }
+
+    /* --------------------------------------------------------------------
        Scroll-to-top
        -------------------------------------------------------------------- */
     const scrollBtn = document.getElementById('scrollToTop');

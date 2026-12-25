@@ -47,3 +47,13 @@ H3969039e7dca45d39854cd5e2b66f7b67.avif
 data/products-internal.json
 data/products-internal.js
 .commit-msg.tmp
+
+# Supplier cross-reference — internal only, never push to a public repo
+data/supplier-mapping.csv
+
+# Extended (on-order) range — supplier order numbers, internal only
+data/range-order-internal.json
+data/range-order-mapping.csv
+
+# Facebook posters and scheduling script: kept local, not part of the website
+designs/

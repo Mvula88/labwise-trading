@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="page-catalogue">
 
@@ -32,7 +32,7 @@
     <div class="utility-bar">
         <div class="container utility-inner">
             <div class="utility-left">
-                <span class="util-item"><span class="util-dot"></span>Namibian-registered MSME · Delivery to all 14 regions</span>
+                <span class="util-item"><span class="util-dot"></span>100% Namibian-owned · Woman-owned · Youth-owned</span>
             </div>
             <div class="utility-right">
                 <a href="tel:+264814401522" class="util-item">+264 81 440 1522</a>
@@ -62,77 +62,86 @@
                 <li><a href="about.html" class="nav-link">About</a></li>
                 <li><a href="industries.html" class="nav-link">Industries</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="catalogue.html#your-list" class="nav-list-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Your list<span class="nav-list-count" data-list-count hidden>0</span></a></li>
                 <li><a href="contact.html#quote" class="btn-primary-nav">Request a quote →</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Catalogue header -->
-    <header class="cat-header">
-        <div class="container cat-header-grid">
-            <div class="cat-header-copy">
-                <span class="eyebrow">Product catalogue</span>
-                <h1 class="cat-header-title">The full Labwise <em>catalogue.</em></h1>
-                <p class="cat-header-lede">
-                    Every line item we currently price — from a 5 ml syringe to a 200 MHz oscilloscope. Search, filter, add to a quote and send. We come back within one business day.
-                </p>
-                <ul class="cat-header-meta">
-                    <li><strong id="totalCount">—</strong> products listed</li>
-                    <li><strong id="catCount">—</strong> categories</li>
-                    <li><strong>P.O.R</strong> price on request</li>
-                </ul>
+    <!-- Catalogue header: slim, so products show on first load -->
+    <header class="cat-header cat-header--compact">
+        <div class="container cat-bar">
+            <div class="cat-bar-title">
+                <h1>Product catalogue</h1>
+                <p><strong id="totalCount">5,400+</strong> products · price on request · <a href="catalogue-print.html">Printable PDF</a></p>
             </div>
-
-            <div class="cat-header-search">
-                <label for="searchInput" class="cat-search-label">Search the catalogue</label>
-                <div class="cat-search-wrap">
-                    <svg class="cat-search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
-                        <path d="M21 21l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                    <input type="search" id="searchInput" placeholder="Try “beaker”, “microscope”, “0.1 mol” …" autocomplete="off">
-                    <button type="button" class="cat-search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
+            <div class="cat-bar-search" role="search">
+                <label for="searchInput" class="visually-hidden">Search the catalogue</label>
+                <div class="cat-search-row">
+                    <div class="cat-search-wrap">
+                        <svg class="cat-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 21l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <input type="search" id="searchInput" placeholder="Search products, brands, sizes or codes, e.g. beaker 250, pH meter" autocomplete="off">
+                        <button type="button" class="cat-search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
+                    </div>
+                    <button type="button" class="cat-search-btn" id="searchBtn">Search</button>
                 </div>
-                <p class="cat-search-hint">Searches names, descriptions, specs and tags.</p>
             </div>
         </div>
     </header>
 
-    <!-- Filter / sort bar (sticky) -->
-    <section class="cat-toolbar">
-        <div class="container cat-toolbar-inner">
-            <div class="cat-chips" id="categoryChips" role="tablist" aria-label="Filter by category">
-                <!-- chips injected by JS -->
-            </div>
+    <!-- Catalogue: category sidebar + product grid -->
+    <main class="cat-main">
+        <div class="container cat-layout">
+            <aside class="cat-sidebar" aria-label="Filter by category">
+                <h2 class="cat-sidebar-title">Categories</h2>
+                <ul class="cat-side-list" id="categoryList">
+                    <!-- injected by JS -->
+                </ul>
+            </aside>
 
-            <div class="cat-toolbar-right">
-                <label class="cat-sort-label" for="sortSelect">Sort</label>
-                <div class="cat-sort-wrap">
-                    <select id="sortSelect" class="cat-sort">
-                        <option value="name-asc">Name A → Z</option>
-                        <option value="name-desc">Name Z → A</option>
-                        <option value="category">Category</option>
-                    </select>
+            <div class="cat-content">
+                <div class="cat-content-bar">
+                    <div class="cat-result-meta" id="resultMeta" aria-live="polite"></div>
+                    <div class="cat-toolbar-right">
+                        <select id="categorySelect" class="cat-sort cat-cat-select" aria-label="Category"></select>
+                        <label class="cat-sort-label" for="sortSelect">Sort</label>
+                        <div class="cat-sort-wrap">
+                            <select id="sortSelect" class="cat-sort">
+                                <option value="name-asc">Name A → Z</option>
+                                <option value="name-desc">Name Z → A</option>
+                                <option value="category">Category</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="cat-notice" id="searchNotice" hidden aria-live="polite"></div>
+                <div class="cat-grid-products" id="productGrid">
+                    <!-- skeleton while loading -->
+                    <div class="cat-loading">Loading the catalogue…</div>
+                </div>
+                <button class="btn-ghost cat-more" id="moreBtn" hidden>Show more</button>
+                <div class="cat-empty" id="emptyState" hidden>
+                    <h3>No products match that.</h3>
+                    <p>Try a different search term, or clear the filter to see everything.</p>
+                    <button class="btn-ghost" id="clearFilters">Clear filters</button>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Product grid -->
-    <main class="cat-main">
-        <div class="container">
-            <div class="cat-result-meta" id="resultMeta" aria-live="polite"></div>
-            <div class="cat-grid-products" id="productGrid">
-                <!-- skeleton while loading -->
-                <div class="cat-loading">Loading the catalogue…</div>
-            </div>
-            <div class="cat-empty" id="emptyState" hidden>
-                <h3>No products match that.</h3>
-                <p>Try a different search term, or clear the filter to see everything.</p>
-                <button class="btn-ghost" id="clearFilters">Clear filters</button>
-            </div>
-        </div>
     </main>
+
+    <!-- Credits for freely licensed photos (filled by catalogue.js) -->
+    <section class="cat-credits" id="photoCredits" hidden>
+        <div class="container">
+            <details>
+                <summary>Photo credits</summary>
+                <p>Some product photos are used under free licences from Wikimedia Commons. Pictures show a typical item; the exact product is confirmed on your quotation.</p>
+                <ul id="photoCreditList"></ul>
+            </details>
+        </div>
+    </section>
 
     <!-- Catalogue CTA -->
     <section class="cat-cta">
@@ -237,11 +246,25 @@
 
     <div class="quote-drawer-backdrop" id="quoteDrawerBackdrop" hidden></div>
 
+    <!-- Size picker for on-order items -->
+    <dialog class="variant-dialog" id="variantDialog" aria-labelledby="variantTitle">
+        <div class="variant-head">
+            <div>
+                <span class="variant-eyebrow" id="variantEyebrow"></span>
+                <h3 id="variantTitle"></h3>
+            </div>
+            <button class="quote-drawer-close" id="variantClose" aria-label="Close">×</button>
+        </div>
+        <div class="variant-body" id="variantBody"></div>
+    </dialog>
+
     <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
 
     <script src="data/products.js"></script>
+    <script src="data/in-stock.js"></script>
+    <script src="data/image-credits.js"></script>
     <script src="script.js"></script>
     <script src="catalogue.js"></script>
 </body>

@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script type="application/ld+json">
     {
@@ -55,7 +55,7 @@
     <div class="utility-bar">
         <div class="container utility-inner">
             <div class="utility-left">
-                <span class="util-item"><span class="util-dot"></span>Namibian-registered MSME · Delivery to all 14 regions</span>
+                <span class="util-item"><span class="util-dot"></span>100% Namibian-owned · Woman-owned · Youth-owned</span>
             </div>
             <div class="utility-right">
                 <a href="tel:+264814401522" class="util-item">+264 81 440 1522</a>
@@ -85,755 +85,184 @@
                 <li><a href="about.html" class="nav-link">About</a></li>
                 <li><a href="industries.html" class="nav-link">Industries</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="catalogue.html#your-list" class="nav-list-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Your list<span class="nav-list-count" data-list-count hidden>0</span></a></li>
                 <li><a href="contact.html#quote" class="btn-primary-nav">Request a quote →</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- ========== Hero ========== -->
-    <section class="hero" id="home">
-        <div class="container hero-grid">
-            <div class="hero-copy">
+    <!-- ========== Hero: search first ========== -->
+    <section class="home-hero" id="home">
+        <div class="container home-hero-grid">
+            <div class="home-hero-copy">
                 <span class="eyebrow">Laboratory &amp; Science Supplies · Namibia</span>
-                <h1 class="hero-title">
-                    Quality lab supplies, sourced and delivered <em>across Namibia.</em>
-                </h1>
-                <p class="hero-lede">
-                    Labwise supplies equipment, glassware, chemicals, STEAM kits, balances and protective equipment to schools, universities, mining and analytical laboratories, clinics, research institutions and government departments — from a single, accountable Namibian supplier.
-                </p>
+                <h1 class="hero-title">Everything your lab needs, <em>from one Namibian supplier.</em></h1>
+                <p class="home-hero-lede">Search 5,400+ items, add them to your list and get an itemised quote within 24 hours on weekdays. Delivered to all 14 regions.</p>
 
-                <ul class="hero-checks">
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9 catalogue categories, 500+ line items</li>
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Delivery to all 14 regions of Namibia</li>
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Quotes returned within 24 hours, weekdays</li>
-                </ul>
-
-                <div class="hero-ctas">
-                    <a href="#quote" class="btn-primary">Request a quote →</a>
-                    <a href="catalogue.html" class="btn-ghost">Browse the full catalogue →</a>
+                <form class="home-search" action="catalogue.html" method="get" role="search">
+                    <label for="homeSearch" class="visually-hidden">Search the catalogue</label>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <input id="homeSearch" type="search" name="q" placeholder="Search, e.g. 250 ml beaker" autocomplete="off">
+                    <button type="submit">Search</button>
+                </form>
+                <div class="home-popular">
+                    <span>Popular:</span>
+                    <a href="catalogue.html?cat=Microscopes">Microscopes</a>
+                    <a href="catalogue.html?q=beaker">Beakers</a>
+                    <a href="catalogue.html?q=skeleton">Skeleton models</a>
+                    <a href="catalogue.html?q=litmus">Litmus paper</a>
                 </div>
-
-                <p class="hero-tag">Driven by your needs. <span>Supplied by Labwise.</span></p>
             </div>
 
-            <aside class="hero-quote" aria-label="Quick quote request">
-                <div class="quick-quote-card">
-                    <div class="qq-header">
-                        <span class="qq-badge">Fast quote</span>
-                        <h3>Tell us what you need</h3>
-                        <p>We'll respond within one business day.</p>
-                    </div>
-                    <form class="quick-quote-form" id="quickQuoteForm" novalidate>
-                        <div class="qq-field">
-                            <label for="qq-name">Name or institution</label>
-                            <input type="text" id="qq-name" name="qq-name" required placeholder="e.g. Oshakati Senior Secondary School">
-                        </div>
-                        <div class="qq-row">
-                            <div class="qq-field">
-                                <label for="qq-email">Email</label>
-                                <input type="email" id="qq-email" name="qq-email" required placeholder="you@school.edu.na">
-                            </div>
-                            <div class="qq-field">
-                                <label for="qq-phone">Phone</label>
-                                <input type="tel" id="qq-phone" name="qq-phone" required placeholder="+264 …">
-                            </div>
-                        </div>
-                        <div class="qq-field">
-                            <label for="qq-items">What do you need?</label>
-                            <textarea id="qq-items" name="qq-items" rows="3" required placeholder="e.g. 10× 250ml beakers, 2× binocular microscopes, litmus paper booklets"></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary btn-full">Send request →</button>
-                        <p class="qq-fineprint">Need a detailed quote? <a href="#quote">Use the full form ↓</a></p>
-                    </form>
-                </div>
-            </aside>
-        </div>
-
-        <div class="container hero-stats">
-            <div class="stat">
-                <div class="stat-num"><span data-target="500">0</span>+</div>
-                <div class="stat-label">Catalogue items</div>
-            </div>
-            <div class="stat">
-                <div class="stat-num"><span data-target="14">0</span></div>
-                <div class="stat-label">Regions served</div>
-            </div>
-            <div class="stat">
-                <div class="stat-num"><span data-target="24">0</span>h</div>
-                <div class="stat-label">Average quote turnaround</div>
-            </div>
-            <div class="stat">
-                <div class="stat-num">100<span class="pct">%</span></div>
-                <div class="stat-label">Namibian-owned MSME</div>
+            <div class="home-hero-photos">
+                <a class="home-photo home-photo--tall" href="catalogue.html?cat=Biology%20%26%20Anatomical%20Models">
+                    <img src="images/products/lwsc213.jpg" alt="85 cm human skeleton model with muscle markings" width="359" height="880">
+                    <span>Anatomy models <small>· 85 cm skeleton</small></span>
+                </a>
+                <a class="home-photo" href="catalogue.html?cat=Microscopes">
+                    <img src="images/products/lwdt01.jpg" alt="Digital trinocular microscope with LCD screen" width="800" height="800">
+                    <span>Digital microscopes</span>
+                </a>
+                <a class="home-photo" href="catalogue.html?cat=Chemistry%20Glassware">
+                    <img src="images/products/lwch015.jpg" alt="Borosilicate conical flasks with coloured liquid" width="800" height="800">
+                    <span>Borosilicate glassware</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- ========== Categories (editorial layout) ========== -->
-    <section class="categories" id="categories">
+    <!-- ========== Proof strip ========== -->
+    <section class="home-proof" aria-label="Why order from Labwise">
+        <div class="container home-proof-grid">
+            <div><strong>5,400+</strong><span>catalogue items, 25,000+ sizes</span></div>
+            <div><strong>14 regions</strong><span>delivered, from Khomas to Kavango</span></div>
+            <div><strong>24 hours</strong><span>to get your quote, on weekdays</span></div>
+            <div><strong>One invoice</strong><span>apparatus, chemicals and PPE together</span></div>
+        </div>
+    </section>
+
+    <!-- ========== Categories ========== -->
+    <section class="home-cats" id="categories">
         <div class="container">
-            <header class="section-head section-head--split">
-                <div>
-                    <span class="section-eyebrow">Catalogue</span>
-                    <h2 class="section-title">Nine categories. <em>One supplier.</em></h2>
+            <div class="home-section-head">
+                <h2 class="section-title">Shop by category</h2>
+                <a href="catalogue.html" class="home-link">See the full catalogue →</a>
+            </div>
+            <div class="home-cat-grid">
+                <a class="home-cat" href="catalogue.html?cat=Microscopes">
+                    <span class="home-cat-img"><img src="images/products/lwp116b.jpg" alt="" loading="lazy"></span>
+                    <strong>Microscopes</strong><span>Student, stereo and digital</span>
+                </a>
+                <a class="home-cat" href="catalogue.html?cat=Chemistry%20Glassware">
+                    <span class="home-cat-img"><img src="images/products/lwch001.jpg" alt="" loading="lazy"></span>
+                    <strong>Glassware</strong><span>Beakers, flasks, burettes, pipettes</span>
+                </a>
+                <a class="home-cat" href="catalogue.html?cat=Chemicals%20%26%20Reagents">
+                    <span class="home-cat-img"><img src="images/products/lwch061.jpg" alt="" loading="lazy"></span>
+                    <strong>Chemicals &amp; reagents</strong><span>Acids, bases, salts, indicators</span>
+                </a>
+                <a class="home-cat" href="catalogue.html?cat=Biology%20%26%20Anatomical%20Models">
+                    <span class="home-cat-img"><img src="images/products/lwsc058.jpg" alt="" loading="lazy"></span>
+                    <strong>Biology &amp; anatomy models</strong><span>Skeletons, torsos, hearts, brains</span>
+                </a>
+                <a class="home-cat" href="catalogue.html?cat=Physics%20Equipment">
+                    <span class="home-cat-img"><img src="images/products/lwph152.jpg" alt="" loading="lazy"></span>
+                    <strong>Physics</strong><span>Optics, mechanics, electricity</span>
+                </a>
+                <a class="home-cat" href="catalogue.html?q=balance">
+                    <span class="home-cat-img"><img src="images/products/lab-chm-eqp-004-balance.jpg" alt="" loading="lazy"></span>
+                    <strong>Balances</strong><span>Analytical, precision, triple-beam</span>
+                </a>
+                <a class="home-cat" href="catalogue.html?cat=3D%20Printers%20%26%20STEAM">
+                    <span class="home-cat-img"><img src="images/products/lw3detk7.jpg" alt="" loading="lazy"></span>
+                    <strong>3D printers &amp; STEAM</strong><span>3D printers, robotics kits</span>
+                </a>
+                <a class="home-cat" href="catalogue.html?q=stereo">
+                    <span class="home-cat-img"><img src="images/products/lwst01.jpg" alt="" loading="lazy"></span>
+                    <strong>Specialised instruments</strong><span>Stereo zoom, inspection, meters</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== How to order ========== -->
+    <section class="home-order" id="how-to-order">
+        <div class="container home-order-grid">
+            <div>
+                <span class="section-eyebrow">How to order</span>
+                <h2 class="section-title">Build your list. <em>We do the rest.</em></h2>
+                <ol class="home-steps">
+                    <li><span class="home-step-n">1</span><div><strong>Add items to your list</strong><p>From the catalogue, or type anything we don't list. Add your deadline.</p></div></li>
+                    <li><span class="home-step-n">2</span><div><strong>Get an itemised quote</strong><p>Prices and lead times within 24 hours on weekdays, ready for your order or tender.</p></div></li>
+                    <li><span class="home-step-n">3</span><div><strong>We deliver</strong><p>To your school, lab or office, anywhere in Namibia. One order, one invoice.</p></div></li>
+                </ol>
+            </div>
+            <div class="home-list-demo">
+                <div class="home-list-card">
+                    <div class="home-list-head"><strong>Example list</strong><span>3 items</span></div>
+                    <div class="home-list-row"><span class="home-list-img"><img src="images/products/lwch001.jpg" alt="" loading="lazy"></span><div><strong>Beaker, borosilicate glass</strong><code>LWCH001 · 250 ml</code></div><code class="home-list-qty">× 10</code></div>
+                    <div class="home-list-row"><span class="home-list-img"><img src="images/products/lwp116b.jpg" alt="" loading="lazy"></span><div><strong>Binocular biological microscope</strong><code>LWP116B · 40–400X, LED</code></div><code class="home-list-qty">× 2</code></div>
+                    <div class="home-list-row"><span class="home-list-img"><img src="images/products/lwsc058.jpg" alt="" loading="lazy"></span><div><strong>Natural big heart model</strong><code>LWSC058</code></div><code class="home-list-qty">× 1</code></div>
+                    <div class="home-list-foot">
+                        <a href="catalogue.html" class="btn-primary btn-full">Start your list →</a>
+                        <p>Prices on request · reply within one business day</p>
+                    </div>
                 </div>
-                <div>
-                    <p class="section-lede">A single procurement contact for everything from beakers to robotics kits. The full catalogue is searchable, filterable, and lets you build a quote in one click.</p>
-                    <a href="catalogue.html" class="btn-primary">Browse the full catalogue →</a>
-                </div>
-            </header>
+            </div>
+        </div>
+    </section>
 
-            <ol class="cat-rows">
-
-                <li class="cat-row" style="--cat: #1e2a5e;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">01</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">Laboratory Equipment</h3>
-                            <ul class="cat-row-items">
-                                <li>Microscopes</li>
-                                <li>Centrifuges</li>
-                                <li>Water baths</li>
-                                <li>pH meters</li>
-                                <li>Spectrophotometers</li>
-                                <li>Oscilloscopes</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">50+ items</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li class="cat-row" style="--cat: #5fb3b5;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">02</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">Laboratory Glassware</h3>
-                            <ul class="cat-row-items">
-                                <li>Beakers</li>
-                                <li>Conical flasks</li>
-                                <li>Burettes</li>
-                                <li>Pipettes</li>
-                                <li>Petri dishes</li>
-                                <li>Reagent bottles</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">40+ items</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li class="cat-row" style="--cat: #4eb262;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">03</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">Plasticware</h3>
-                            <ul class="cat-row-items">
-                                <li>Centrifuge tubes</li>
-                                <li>Wash bottles</li>
-                                <li>Dropper pipettes</li>
-                                <li>Microplates</li>
-                                <li>Pipette tips</li>
-                                <li>Racks</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">30+ items</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li class="cat-row" style="--cat: #f2b134;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">04</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">Laboratory Consumables</h3>
-                            <ul class="cat-row-items">
-                                <li>Filter papers</li>
-                                <li>Litmus &amp; pH strips</li>
-                                <li>Cotton wool</li>
-                                <li>Gloves &amp; lab coats</li>
-                                <li>Microscope slides</li>
-                                <li>Weighing boats</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">30+ items</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li class="cat-row" style="--cat: #ec8b29;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">05</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">Reagents &amp; Chemicals</h3>
-                            <ul class="cat-row-items">
-                                <li>Hydrochloric acid</li>
-                                <li>Sodium hydroxide</li>
-                                <li>Silver nitrate</li>
-                                <li>Indicators</li>
-                                <li>Distilled water</li>
-                                <li>Bulk chemicals</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">20+ items</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li class="cat-row" style="--cat: #e95824;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">06</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">Electronics &amp; Test Equipment</h3>
-                            <ul class="cat-row-items">
-                                <li>Oscilloscopes</li>
-                                <li>Spectrum analysers</li>
-                                <li>Bench multimeters</li>
-                                <li>Signal generators</li>
-                                <li>Soldering stations</li>
-                                <li>Comms trainers</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">14+ items</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li class="cat-row" style="--cat: #d63b3b;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">07</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">Physics &amp; Technical</h3>
-                            <ul class="cat-row-items">
-                                <li>Retort stands</li>
-                                <li>Vernier callipers</li>
-                                <li>Triangular prisms</li>
-                                <li>Slotted masses</li>
-                                <li>Newton meters</li>
-                                <li>Metre rulers</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">8+ items</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li class="cat-row" style="--cat: #c9437d;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">08</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">Balances &amp; Specialised Instruments</h3>
-                            <ul class="cat-row-items">
-                                <li>Analytical balances</li>
-                                <li>Precision balances</li>
-                                <li>Moisture analyzers</li>
-                                <li>Radon monitors</li>
-                                <li>Calibration weights</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">Specialty</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li class="cat-row" style="--cat: #7e57a9;">
-                    <a href="catalogue.html" class="cat-row-link">
-                        <span class="cat-row-num">09</span>
-                        <div class="cat-row-body">
-                            <h3 class="cat-row-title">STEAM, Robotics &amp; Protective Equipment</h3>
-                            <ul class="cat-row-items">
-                                <li>LEGO Education</li>
-                                <li>Arduino &amp; Raspberry Pi</li>
-                                <li>Robotics kits</li>
-                                <li>Safety goggles</li>
-                                <li>Nitrile gloves</li>
-                                <li>First aid kits</li>
-                            </ul>
-                        </div>
-                        <div class="cat-row-meta">
-                            <span class="cat-row-count">On request</span>
-                            <span class="cat-row-cta">View items →</span>
-                        </div>
-                    </a>
-                </li>
-
-            </ol>
+    <!-- ========== Who we supply ========== -->
+    <section class="home-sectors" id="industries">
+        <div class="container home-sectors-grid">
+            <div class="home-sectors-intro">
+                <span class="section-eyebrow">Who we supply</span>
+                <h2 class="section-title">Built for the institutions <em>that build Namibia.</em></h2>
+                <p>Ordering for several schools, a region or a tender? Send the full list and we quote it in one go.</p>
+                <a href="contact.html#quote" class="home-btn-accent">Send a tender list</a>
+            </div>
+            <div class="home-sector-list">
+                <div><strong>Schools</strong><span>Grade R to Grade 12 science labs</span></div>
+                <div><strong>Universities &amp; colleges</strong><span>Teaching and research labs</span></div>
+                <div><strong>Vocational training</strong><span>VTCs and technical workshops</span></div>
+                <div><strong>Mining &amp; process labs</strong><span>Process control and SHEQ labs</span></div>
+                <div><strong>Analytical labs</strong><span>Water, food, minerals testing</span></div>
+                <div><strong>Clinics &amp; hospitals</strong><span>Clinical consumables and equipment</span></div>
+                <div><strong>Research institutions</strong><span>Agricultural and environmental</span></div>
+                <div><strong>Government</strong><span>Ministries and regional directorates</span></div>
+            </div>
         </div>
     </section>
 
     <!-- ========== About ========== -->
-    <section class="about" id="about">
-        <div class="container about-grid">
-            <div class="about-media">
-                <img src="images/Images/pexels-kindelmedia-8326473.jpg" alt="Lab technician measuring reagents in a Namibian laboratory" loading="lazy">
-                <div class="about-credentials">
-                    <div class="cred">
-                        <div class="cred-num">100<span>%</span></div>
-                        <div class="cred-label">Namibian-owned MSME</div>
-                    </div>
-                    <div class="cred">
-                        <div class="cred-num">100<span>%</span></div>
-                        <div class="cred-label">Woman-owned</div>
-                    </div>
-                    <div class="cred">
-                        <div class="cred-num">100<span>%</span></div>
-                        <div class="cred-label">Youth-owned</div>
-                    </div>
-                </div>
-            </div>
-            <div class="about-copy">
+    <section class="home-about" id="about">
+        <div class="container home-about-grid">
+            <div>
                 <span class="section-eyebrow">About Labwise</span>
-                <h2 class="section-title">A single, local supplier for laboratory &amp; science procurement.</h2>
-                <p>Labwise Trading cc is a Namibian-registered close corporation supplying laboratory equipment, glassware, chemicals, consumables and STEAM materials to schools, universities, mining and commercial analytical laboratories, clinics, research institutions and government departments.</p>
-                <p>We source from established South African and international manufacturers — which lets us hold competitive prices without compromising specification compliance. Unlike equipment-only competitors, we supply both apparatus and chemicals, simplifying your procurement to one purchase order, one delivery, one invoice.</p>
-
-                <div class="about-points">
-                    <div class="about-point">
-                        <h4>Local presence, regional reach</h4>
-                        <p>Direct delivery to schools and institutions in all 14 regions.</p>
-                    </div>
-                    <div class="about-point">
-                        <h4>Single-source procurement</h4>
-                        <p>Apparatus, chemicals and PPE on one order — not three suppliers.</p>
-                    </div>
-                    <div class="about-point">
-                        <h4>People who know education</h4>
-                        <p>We work with curricula in mind, not just SKUs in a warehouse.</p>
-                    </div>
-                </div>
+                <h2 class="section-title">A local supplier that knows the curriculum, not just the stock list.</h2>
+                <p>Labwise Trading cc is a Namibian-registered close corporation. We source from established South African and international manufacturers, and supply apparatus, chemicals and protective equipment on one order.</p>
+                <a href="about.html" class="home-link">More about us →</a>
+            </div>
+            <div class="home-points">
+                <div><strong>Specification-compliant</strong><p>Tender-grade specs from trusted manufacturers.</p></div>
+                <div><strong>Source on request</strong><p>Not in the catalogue? We find long-tail items and spares.</p></div>
+                <div><strong>Institutional pricing</strong><p>Special rates for bulk and multi-site orders.</p></div>
+                <div><strong>100% Namibian</strong><p>Namibian-owned, woman-owned and youth-owned MSME.</p></div>
             </div>
         </div>
     </section>
 
-    <!-- ========== Detailed Catalogue ========== -->
-    <section class="catalogue-detail">
+    <!-- ========== Closing call to action ========== -->
+    <section class="home-cta">
         <div class="container">
-            <header class="section-head">
-                <span class="section-eyebrow">In detail</span>
-                <h2 class="section-title">What's in each category.</h2>
-                <p class="section-lede">Representative items — if you need something that isn't listed, ask us. We source the long-tail items too.</p>
-            </header>
-
-            <div class="cat-detail-grid">
-
-                <!-- Laboratory Equipment -->
-                <article class="cat-detail" id="cat-equipment" style="--cat: #1e2a5e;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>Laboratory Equipment</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>Microscopes — monocular, binocular, stereo, digital, USB, fluorescence</li>
-                        <li>Bunsen burners, hot plates, heating mantles</li>
-                        <li>Centrifuges — micro, clinical, refrigerated, high-speed</li>
-                        <li>Water baths, incubators, ovens, autoclaves, muffle furnaces</li>
-                        <li>pH, conductivity &amp; dissolved-oxygen meters</li>
-                        <li>Spectrophotometers, colorimeters, refractometers</li>
-                        <li>Cathode ray &amp; digital storage oscilloscopes</li>
-                        <li>Magnetic stirrers, vortex mixers, homogenizers</li>
-                        <li>Fume hoods, laminar flow &amp; biosafety cabinets</li>
-                        <li>Retort stands, tripods, clamps</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-                <!-- Glassware -->
-                <article class="cat-detail" id="cat-glassware" style="--cat: #5fb3b5;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>Laboratory Glassware</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>Beakers — 50 ml to 5000 ml</li>
-                        <li>Measuring cylinders — 10 ml to 2000 ml</li>
-                        <li>Conical (Erlenmeyer), round-bottom, volumetric flasks</li>
-                        <li>Test tubes, boiling tubes, centrifuge tubes</li>
-                        <li>Burettes — Class A &amp; B, automatic</li>
-                        <li>Pipettes — graduated, volumetric, serological, Pasteur</li>
-                        <li>Funnels — separating, filter, dropping, thistle</li>
-                        <li>Petri dishes, watch glasses, crystallizing dishes</li>
-                        <li>Reagent bottles (clear &amp; amber), spotting tiles</li>
-                        <li>Condensers, crucibles, evaporating dishes, desiccators</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-                <!-- Plasticware -->
-                <article class="cat-detail" id="cat-plasticware" style="--cat: #4eb262;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>Plasticware</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>Plastic beakers, measuring cups &amp; cylinders</li>
-                        <li>Pipette racks, dropper &amp; Pasteur pipettes</li>
-                        <li>Micropipette tips (all sizes) &amp; pipette fillers</li>
-                        <li>Plastic test tubes, vials, sample containers</li>
-                        <li>Microcentrifuge tubes, microplates</li>
-                        <li>Wash, dropping, squeeze &amp; spray bottles</li>
-                        <li>Plastic petri dishes, spatulas, scoops</li>
-                        <li>Plastic safety goggles, mortar &amp; pestle sets</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-                <!-- Consumables -->
-                <article class="cat-detail" id="cat-consumables" style="--cat: #f2b134;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>Laboratory Consumables</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>Filter papers — qualitative &amp; quantitative</li>
-                        <li>Red &amp; blue litmus paper, pH / universal indicator strips</li>
-                        <li>Cotton wool, gauze, swabs</li>
-                        <li>Latex, nitrile &amp; vinyl gloves</li>
-                        <li>Rubber stoppers, corks, tubing, parafilm</li>
-                        <li>Crucible &amp; beaker tongs, heat-resistant gloves</li>
-                        <li>Microscope slides, cover slips, immersion oil</li>
-                        <li>Weighing boats &amp; papers, dropper bottles</li>
-                        <li>Cuvettes, syringe filters, PCR tubes</li>
-                        <li>Autoclave tape, biohazard bags, cleaning brushes</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-                <!-- Reagents -->
-                <article class="cat-detail" id="cat-reagents" style="--cat: #ec8b29;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>Reagents &amp; Chemicals</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>Distilled water (reagent grade, bulk)</li>
-                        <li>Acids — HCl, H₂SO₄, HNO₃</li>
-                        <li>Bases — NaOH, NH₄OH</li>
-                        <li>Salts — NaCl, CaCO₃, CuSO₄, ZnSO₄, BaCl₂</li>
-                        <li>Indicators — methyl orange, phenolphthalein, universal</li>
-                        <li>Benedict's, iodine, starch, limewater, silver nitrate solutions</li>
-                        <li>Hydrogen peroxide, sodium thiosulfate, magnesium ribbon</li>
-                        <li>Bulk chemicals available on request</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-                <!-- STEAM -->
-                <article class="cat-detail" id="cat-steam" style="--cat: #e95824;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>STEAM &amp; Robotics</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>LEGO Education, ACEBOTT, VEX robotics kits</li>
-                        <li>Arduino UNO / MEGA / Nano kits</li>
-                        <li>Raspberry Pi 4 / 5 boards &amp; accessories</li>
-                        <li>ROBOTIS Bioloid STEM, BBC Micro:bit, Maker kits</li>
-                        <li>Resistors, capacitors, inductors, diodes, transistors</li>
-                        <li>Sensors — temperature, motion, ultrasonic</li>
-                        <li>Breadboards, multimeters, oscilloscopes, DC supplies</li>
-                        <li>LCD displays, LED matrices, seven-segment, buzzers</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-                <!-- Technical Studies -->
-                <article class="cat-detail" id="cat-technical" style="--cat: #d63b3b;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>Technical Studies Materials</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>Hand tools — hammers, screwdrivers, pliers, wrenches</li>
-                        <li>Saws, chisels, files &amp; rasps</li>
-                        <li>Measuring tape, micrometers, vernier calipers, spirit levels</li>
-                        <li>Drill machines, jigsaws, welding machines</li>
-                        <li>Breadboards, multimeters, soldering irons &amp; solder</li>
-                        <li>Resistors, LEDs, switches, relays, circuit breakers</li>
-                        <li>Insulation tape, batteries (9V, AA, rechargeable)</li>
-                        <li>Technical drawing equipment, geometry sets</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-                <!-- Balances -->
-                <article class="cat-detail" id="cat-balances" style="--cat: #c9437d;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>Balances</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>Analytical balances (0.0001 g resolution)</li>
-                        <li>Precision electronic balances</li>
-                        <li>Top-loading balances</li>
-                        <li>Triple-beam mechanical balances</li>
-                        <li>Moisture analyzers</li>
-                        <li>Newton meters &amp; spring balances</li>
-                        <li>Calibration weight sets</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-                <!-- PPE -->
-                <article class="cat-detail" id="cat-ppe" style="--cat: #7e57a9;">
-                    <header>
-                        <span class="cat-detail-bar"></span>
-                        <h3>Protective Equipment</h3>
-                    </header>
-                    <ul class="cat-detail-list">
-                        <li>Safety goggles &amp; face shields</li>
-                        <li>Nitrile, latex &amp; chemical-resistant gloves</li>
-                        <li>Lab coats (Jonsson &amp; equivalents), aprons</li>
-                        <li>Heat-resistant gloves, crucible tongs</li>
-                        <li>Surgical &amp; N95 face masks</li>
-                        <li>First aid kits (Reg 7 filled &amp; refill packs)</li>
-                        <li>Emergency eyewash bottles &amp; spill kits</li>
-                    </ul>
-                    <a href="#quote" class="cat-detail-cta">Request items in this category →</a>
-                </article>
-
-            </div>
-
-            <div class="catalogue-cta">
-                <h3>Can't find what you're looking for?</h3>
-                <p>Send us your list. If it exists, we can source it for you.</p>
-                <a href="#quote" class="btn-primary">Send your requirements →</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Industries ========== -->
-    <section class="industries" id="industries">
-        <div class="container">
-            <header class="section-head">
-                <span class="section-eyebrow">Who we supply</span>
-                <h2 class="section-title">Built for the institutions that build Namibia.</h2>
-            </header>
-
-            <div class="ind-grid">
-                <div class="ind-card">
-                    <div class="ind-num">01</div>
-                    <h3>Schools</h3>
-                    <p>Primary, secondary &amp; combined schools — Grade R through Grade 12 science, biology, chemistry and physics labs.</p>
+            <div class="home-cta-box">
+                <div>
+                    <h2 class="section-title">Can't find it? <em>Send us your list.</em></h2>
+                    <p>If it exists, we can source it for you.</p>
                 </div>
-                <div class="ind-card">
-                    <div class="ind-num">02</div>
-                    <h3>Universities &amp; Colleges</h3>
-                    <p>Tertiary teaching and research labs — UNAM, NUST, IUM, faculty departments, postgraduate research.</p>
-                </div>
-                <div class="ind-card">
-                    <div class="ind-num">03</div>
-                    <h3>Vocational Training</h3>
-                    <p>VTCs and technical colleges — engineering, electrical, plumbing and trades workshops.</p>
-                </div>
-                <div class="ind-card">
-                    <div class="ind-num">04</div>
-                    <h3>Mining &amp; Process Labs</h3>
-                    <p>On-site process control, sample prep and SHEQ/environmental labs at mining and industrial operations.</p>
-                </div>
-                <div class="ind-card">
-                    <div class="ind-num">05</div>
-                    <h3>Commercial Analytical Labs</h3>
-                    <p>Independent testing laboratories — water, food, agricultural, environmental and minerals analysis.</p>
-                </div>
-                <div class="ind-card">
-                    <div class="ind-num">06</div>
-                    <h3>Clinics &amp; Hospitals</h3>
-                    <p>Diagnostic labs, primary care clinics, district hospitals — clinical consumables and basic equipment.</p>
-                </div>
-                <div class="ind-card">
-                    <div class="ind-num">07</div>
-                    <h3>Research Institutions</h3>
-                    <p>Government research bodies, agricultural research, environmental testing labs.</p>
-                </div>
-                <div class="ind-card">
-                    <div class="ind-num">08</div>
-                    <h3>Government Departments</h3>
-                    <p>Ministries, regional education directorates and regional offices procuring science, education and safety supplies.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Why Choose Labwise ========== -->
-    <section class="why">
-        <div class="container">
-            <header class="section-head section-head--light">
-                <span class="section-eyebrow">Why Labwise</span>
-                <h2 class="section-title">Procurement that just works.</h2>
-            </header>
-
-            <div class="why-grid">
-                <div class="why-item">
-                    <h4>One supplier, one invoice</h4>
-                    <p>Apparatus, chemicals, PPE and STEAM on a single purchase order — instead of chasing three vendors.</p>
-                </div>
-                <div class="why-item">
-                    <h4>Specification-compliant sourcing</h4>
-                    <p>We source from established South African and international manufacturers; you get tender-grade specs without tender-grade prices.</p>
-                </div>
-                <div class="why-item">
-                    <h4>Bulk &amp; institutional pricing</h4>
-                    <p>Special rates for schools, universities, clinics, mines, laboratories and multi-site rollouts. Tell us volumes upfront.</p>
-                </div>
-                <div class="why-item">
-                    <h4>Delivery to all 14 regions</h4>
-                    <p>Direct delivery from Khomas to Kavango. Remote regions accommodated — share your address up front.</p>
-                </div>
-                <div class="why-item">
-                    <h4>24-hour weekday response</h4>
-                    <p>Every enquiry receives a response within one business day. No silence, no chasing.</p>
-                </div>
-                <div class="why-item">
-                    <h4>Source on request</h4>
-                    <p>If the item isn't in our catalogue, we'll source it. Long-tail equipment, specialty reagents, hard-to-find spares.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Full Quote Form ========== -->
-    <section class="quote-section" id="quote">
-        <div class="container quote-grid">
-            <div class="quote-side">
-                <span class="section-eyebrow">Request a quote</span>
-                <h2 class="section-title">Detailed request? Use the full form.</h2>
-                <p class="section-lede">For multi-line orders, tender responses, or complex delivery requirements — give us everything below and we'll come back inside one business day with itemised pricing and lead times.</p>
-
-                <div class="quote-instructions">
-                    <h4>How it works</h4>
-                    <ol>
-                        <li>Fill in your contact and delivery details.</li>
-                        <li>Paste your item list (with quantities and sizes where relevant).</li>
-                        <li>Note any deadline — tender, term start, project go-live.</li>
-                        <li>We respond within one business day with a quotation.</li>
-                    </ol>
-                </div>
-
-                <div class="quote-direct">
-                    <h4>Prefer to talk?</h4>
-                    <a class="quote-direct-item" href="tel:+264814401522">
-                        <span class="qd-label">Call / WhatsApp</span>
-                        <span class="qd-value">+264 81 440 1522</span>
-                    </a>
-                    <a class="quote-direct-item" href="mailto:sales@labwise-namibia.com">
-                        <span class="qd-label">Email</span>
-                        <span class="qd-value">sales@labwise-namibia.com</span>
-                    </a>
-                    <a class="quote-direct-item" href="mailto:labwisetradingcc@gmail.com">
-                        <span class="qd-label">Email (alternative)</span>
-                        <span class="qd-value">labwisetradingcc@gmail.com</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="quote-form-wrap">
-                <form class="quote-form" id="quoteForm" novalidate>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="name">Name / Institution</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone</label>
-                            <input type="tel" id="phone" name="phone" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="location">Delivery location</label>
-                            <input type="text" id="location" name="location" placeholder="e.g. Windhoek, Ongwediva, Walvis Bay" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="category">Product category</label>
-                        <select id="category" name="category">
-                            <option value="">All / multiple categories</option>
-                            <option value="equipment">Laboratory Equipment</option>
-                            <option value="glassware">Glassware</option>
-                            <option value="plasticware">Plasticware</option>
-                            <option value="consumables">Consumables</option>
-                            <option value="reagents">Reagents &amp; Chemicals</option>
-                            <option value="steam">STEAM &amp; Robotics</option>
-                            <option value="technical">Technical Studies</option>
-                            <option value="balances">Balances</option>
-                            <option value="ppe">Protective Equipment</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="items">Items &amp; quantities</label>
-                        <textarea id="items" name="items" rows="7" placeholder="e.g.&#10;– 250 ml beakers × 20&#10;– Binocular microscopes × 2&#10;– pH meter (portable) × 1&#10;– 1 L distilled water × 10" required></textarea>
-                    </div>
-
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="deadline">Required by (optional)</label>
-                            <input type="date" id="deadline" name="deadline">
-                        </div>
-                        <div class="form-group">
-                            <label for="reference">Reference / PO no. (optional)</label>
-                            <input type="text" id="reference" name="reference">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Notes</label>
-                        <textarea id="message" name="message" rows="3" placeholder="Anything else we should know? Delivery instructions, tender reference, etc."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-primary btn-full">Submit quote request →</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Contact ========== -->
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <header class="section-head">
-                <span class="section-eyebrow">Contact</span>
-                <h2 class="section-title">Get in touch.</h2>
-            </header>
-
-            <div class="contact-grid">
-                <a class="contact-card" href="tel:+264814401522">
-                    <div class="contact-label">Phone &amp; WhatsApp</div>
-                    <div class="contact-value">+264 81 440 1522</div>
-                    <div class="contact-meta">Mon–Fri, 08:00–17:00 SAST</div>
-                </a>
-                <a class="contact-card" href="mailto:sales@labwise-namibia.com">
-                    <div class="contact-label">Email</div>
-                    <div class="contact-value">sales@labwise-namibia.com</div>
-                    <div class="contact-meta">Alt: labwisetradingcc@gmail.com · Replies within 1 business day</div>
-                </a>
-                <div class="contact-card contact-card--static">
-                    <div class="contact-label">Coverage</div>
-                    <div class="contact-value">All 14 regions</div>
-                    <div class="contact-meta">Namibia · Nationwide delivery</div>
-                </div>
-                <div class="contact-card contact-card--static">
-                    <div class="contact-label">Website</div>
-                    <div class="contact-value">labwise-namibia.com</div>
-                    <div class="contact-meta">Online catalogue &amp; quote requests</div>
+                <div class="home-cta-actions">
+                    <a href="contact.html#quote" class="btn-primary">Request a quote</a>
+                    <a href="https://wa.me/264814401522" class="btn-ghost">WhatsApp +264 81 440 1522</a>
                 </div>
             </div>
         </div>

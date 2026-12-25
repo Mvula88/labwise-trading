@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>Product Catalogue — Labwise Trading cc</title>
+
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   Labwise — printable product catalogue
+   Screen view shows A4 sheets; print/PDF export maps 1 sheet to 1 page.
+   ========================================================================== */
+
+:root {
+    --ink:        #0a2540;
+    --ink-2:      #14365c;
+    --paper:      #ffffff;
+    --paper-2:    #f7f8fa;
+    --paper-3:    #eef1f5;
+    --rule:       #e3e7ee;
+    --rule-soft:  #ecf0f5;
+    --muted:      #5a6b80;
+    --muted-2:    #8a97aa;
+    --brand:      #1b7bb2;
+    --brand-dk:   #0f5a85;
+    --brand-tint: #e8f2f8;
+    --accent:     #f2b134;
+    --sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --serif: 'Archivo', 'Inter', -apple-system, 'Segoe UI', sans-serif;
+
+    --sheet-w: 210mm;
+    --sheet-h: 297mm;
+    --pad-x:   13mm;
+    --pad-y:   12mm;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img, svg { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper-3);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* ---------------------------------------------------------------- toolbar */
+.toolbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    padding: 12px 20px;
+    background: var(--ink); color: #fff;
+    box-shadow: 0 2px 12px rgba(10,37,64,.25);
+}
+.toolbar-brand { font-weight: 700; letter-spacing: -.01em; margin-right: auto; font-size: 14px; }
+.toolbar-brand span { color: var(--accent); }
+.toolbar label { font-size: 12.5px; color: #c6d3e2; display: flex; align-items: center; gap: 6px; }
+.toolbar select {
+    font: inherit; font-size: 12.5px; padding: 5px 9px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #fff;
+}
+.toolbar select option { color: #0a2540; }
+.toolbar button {
+    font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    padding: 7px 16px; border-radius: 6px; border: none;
+    background: var(--accent); color: #23180a;
+}
+.toolbar button:hover { background: #ffc35c; }
+.toolbar .count { font-size: 12px; color: #8ea6c0; }
+
+/* ------------------------------------------------------------------ sheet */
+.sheets { padding: 28px 16px 60px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+
+.sheet {
+    width: var(--sheet-w);
+    min-height: var(--sheet-h);
+    height: var(--sheet-h);
+    background: var(--paper);
+    padding: var(--pad-y) var(--pad-x);
+    position: relative;
+    display: flex; flex-direction: column;
+    box-shadow: 0 10px 34px -12px rgba(10,37,64,.28);
+    overflow: hidden;
+}
+
+/* running header + footer */
+.sheet-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 5px; border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 7mm; flex: none;
+}
+.sheet-head .wordmark { font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+.sheet-head .wordmark em { font-style: normal; color: var(--brand); }
+.sheet-head .section-name {
+    font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted);
+}
+.sheet-foot {
+    margin-top: auto; padding-top: 5px; border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5px; color: var(--muted-2); letter-spacing: .02em; flex: none;
+}
+.sheet-foot strong { color: var(--muted); font-weight: 600; }
+
+/* ------------------------------------------------------------------ cover */
+.sheet.cover {
+    background: var(--ink); color: #fff; padding: 0; justify-content: flex-start;
+}
+.cover-top { padding: 26mm var(--pad-x) 0; flex: 1; display: flex; flex-direction: column; }
+.cover-mark { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.cover-mark em { font-style: normal; color: var(--accent); }
+.cover-curve { width: 150px; margin-top: 7px; color: var(--brand); }
+.cover-kicker {
+    margin-top: 34mm; font-size: 10px; font-weight: 600; letter-spacing: .24em;
+    text-transform: uppercase; color: var(--accent);
+}
+.cover-title {
+    font-family: var(--serif); font-stretch: 90%; font-weight: 700; font-size: 62px; line-height: 1.02;
+    letter-spacing: -.02em; margin-top: 12px;
+}
+.cover-sub {
+    margin-top: 16px; font-size: 14.5px; line-height: 1.6; color: #b9cadd; max-width: 108mm;
+    font-weight: 300;
+}
+.cover-stats { margin-top: auto; margin-bottom: 14mm; display: flex; gap: 14mm; }
+.cover-stats div span {
+    display: block; font-family: var(--serif); font-stretch: 90%; font-size: 27px; font-weight: 700; color: #fff;
+}
+.cover-stats div small {
+    font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: #7d95ae;
+}
+.cover-foot {
+    background: var(--brand-dk); padding: 8mm var(--pad-x);
+    display: flex; flex-wrap: wrap; gap: 5mm 12mm; font-size: 11.5px; color: #dbe9f3;
+}
+.cover-foot b { display: block; font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: #8fc0dd; font-weight: 600; margin-bottom: 3px; }
+
+/* --------------------------------------------------------------- contents */
+.page-title {
+    font-family: var(--serif); font-stretch: 90%; font-weight: 700; font-size: 30px; letter-spacing: -.02em;
+    margin-bottom: 4px;
+}
+.page-lede { font-size: 12px; color: var(--muted); max-width: 130mm; margin-bottom: 9mm; line-height: 1.65; }
+
+.toc { border-top: 1px solid var(--rule); }
+.toc li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--rule-soft);
+}
+.toc .swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.toc .name { font-size: 12.5px; font-weight: 600; }
+.toc .codes { font-size: 10px; color: var(--muted-2); letter-spacing: .04em; }
+.toc .dots { flex: 1; border-bottom: 1px dotted var(--rule); margin: 0 4px 3px; }
+.toc .n { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.notebox {
+    margin-top: 9mm; padding: 6mm; background: var(--paper-2);
+    border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
+}
+.notebox h3 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 7px; }
+.notebox p { font-size: 11px; color: var(--muted); line-height: 1.7; }
+.notebox p + p { margin-top: 7px; }
+
+/* ---------------------------------------------------------------- divider */
+.divider-inner { margin: auto 0; padding-bottom: 14mm; }
+.divider-num {
+    font-family: var(--serif); font-stretch: 90%; font-size: 78px; line-height: 1;
+    font-weight: 700; opacity: .22;
+}
+.divider-bar { width: 46mm; height: 5px; border-radius: 3px; margin: 10px 0 16px; }
+.divider-name {
+    font-family: var(--serif); font-stretch: 90%; font-weight: 700; font-size: 42px; letter-spacing: -.02em;
+    line-height: 1.08; max-width: 140mm;
+}
+.divider-meta { margin-top: 14px; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.divider-desc { margin-top: 18px; font-size: 12.5px; color: var(--muted); max-width: 128mm; line-height: 1.7; }
+
+/* ------------------------------------------------------------------ grids */
+.grid { display: grid; gap: 4mm; flex: 1; align-content: start; }
+/* Rows are fixed so a long product name can never push the grid off the sheet. */
+.grid.compact { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 46mm; }
+.grid.detail3 { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 58mm; }
+.grid.detail2 { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 79mm; }
+
+.item {
+    border: 1px solid var(--rule); border-radius: 5px; overflow: hidden;
+    display: flex; flex-direction: column; background: var(--paper);
+    break-inside: avoid;
+}
+.item-img {
+    background: var(--paper-2); display: flex; align-items: center; justify-content: center;
+    padding: 3mm; flex: none;
+}
+.item-img img { max-height: 100%; width: auto; object-fit: contain; }
+.item-img .ph { color: var(--rule); width: 16mm; }
+.grid.compact .item-img { height: 22mm; }
+.grid.detail3 .item-img { height: 27mm; }
+.grid.detail2 .item-img { height: 35mm; }
+
+.item-body { padding: 2.6mm 3mm 3mm; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.item-sku {
+    font-size: 7.5px; font-weight: 700; letter-spacing: .1em; color: var(--brand);
+    font-variant-numeric: tabular-nums;
+}
+.item-name {
+    font-size: 9px; font-weight: 600; line-height: 1.34; margin-top: 2px; color: var(--ink);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    /* Reserve the full clamped height so a two-line name is never sliced. */
+    max-height: 2.68em; flex: none;
+}
+.grid.detail2 .item-name { -webkit-line-clamp: 3; max-height: 4.02em; }
+.grid.detail3 .item-name { max-height: 2.68em; }
+.grid.detail2 .item-name { font-size: 10.5px; }
+.grid.detail3 .item-name { font-size: 9.5px; }
+.item-spec {
+    margin-top: 2.2mm; padding-top: 2mm; border-top: 1px solid var(--rule-soft);
+    font-size: 7.6px; line-height: 1.5; color: var(--muted);
+    flex: 1; min-height: 0; overflow: hidden;
+}
+.grid.detail2 .item-spec { font-size: 8.2px; }
+.item-spec b {
+    display: block; font-size: 6.6px; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--muted-2); margin-bottom: 2px; font-weight: 700;
+}
+.item-por {
+    margin-top: auto; padding-top: 2mm; font-size: 7.4px; font-weight: 600;
+    letter-spacing: .08em; color: var(--muted-2);
+}
+
+/* -------------------------------------------------------------- order page */
+.order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 2mm; }
+.order-step { padding-top: 5mm; border-top: 2px solid var(--ink); }
+.order-step i {
+    font-style: normal; font-family: var(--serif); font-stretch: 90%; font-size: 22px; color: var(--brand); display: block; font-weight: 700; }
+.order-step h4 { font-size: 12px; margin: 5px 0 5px; }
+.order-step p { font-size: 10.5px; color: var(--muted); line-height: 1.65; }
+.contact-panel {
+    margin-top: auto; background: var(--ink); color: #fff; border-radius: 8px;
+    padding: 8mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm;
+}
+.contact-panel b {
+    display: block; font-size: 8px; letter-spacing: .16em; text-transform: uppercase;
+    color: #8fc0dd; margin-bottom: 4px; font-weight: 600;
+}
+.contact-panel span { font-size: 11.5px; line-height: 1.55; }
+.contact-lede { grid-column: 1 / -1; font-family: var(--serif); font-stretch: 90%; font-size: 20px; font-weight: 700; }
+
+/* ------------------------------------------------------------------ print */
+@page { size: A4; margin: 0; }
+
+@media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .sheets { padding: 0; gap: 0; display: block; }
+    .sheet {
+        box-shadow: none;
+        width: 210mm; height: 297mm;
+        page-break-after: always; break-after: page;
+        margin: 0;
+    }
+    .sheet:last-child { page-break-after: auto; break-after: auto; }
+}
+
+@media screen and (max-width: 900px) {
+    .sheet { transform-origin: top center; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+    <div class="toolbar-brand">Lab<span>wise</span> · Catalogue builder</div>
+    <label>Section
+        <select id="sectionSelect"><option value="all">All sections</option></select>
+    </label>
+    <label>Photos
+        <select id="photoSelect">
+            <option value="on">Include</option>
+            <option value="off">Text only</option>
+        </select>
+    </label>
+    <span class="count" id="countLabel"></span>
+    <button id="printBtn">Print / Save as PDF</button>
+</div>
+
+<div class="sheets" id="sheets"></div>
+
+<script src="data/products.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    var DATA    = window.LABWISE_PRODUCTS || { products: [], company: {} };
+    var COMPANY = DATA.company || {};
+    var TODAY   = new Date(DATA.lastUpdated || Date.now());
+
+    /* Presentation order and colour per section, matching the website. */
+    var SECTIONS = [
+        { name: 'Microscopes',                  color: '#1b7bb2',
+          blurb: 'Compound, stereo, digital and LCD microscopes for school and college practicals, clinical work and industrial inspection.' },
+        { name: 'Biology & Anatomical Models',  color: '#a4523c',
+          blurb: 'Hand-finished anatomical and biological teaching models for biology, nursing, health science and medical training.' },
+        { name: 'Biology Equipment',            color: '#4eb262',
+          blurb: 'Dissection, specimen handling and general biology practical equipment.' },
+        { name: 'Chemistry Glassware',          color: '#5fb3b5',
+          blurb: 'Borosilicate 3.3 glassware — beakers, flasks, cylinders, condensers, funnels and tubes, in the full range of working volumes.' },
+        { name: 'Chemicals & Reagents',         color: '#ec8b29',
+          blurb: 'Analytical and laboratory grade reagents, solvents and prepared solutions.' },
+        { name: 'Indicators & Test Papers',     color: '#f2b134',
+          blurb: 'pH papers, indicator solutions and rapid test strips for classroom and field use.' },
+        { name: 'Physics Equipment',            color: '#1e2a5e',
+          blurb: 'Mechanics, optics, electricity, magnetism and thermal apparatus for demonstration and student practical work.' },
+        { name: 'Laboratory Kits',              color: '#2f7d6e',
+          blurb: 'Complete practical kits supplied as a set, from starter glassware packs to full distillation benches in a carry case.' },
+        { name: 'Clamps, Stands & Supports',    color: '#5a6675',
+          blurb: 'Retort stand hardware — universal, three-jaw, four-jaw and condenser clamps, cross clamps and bosses.' },
+        { name: 'Lab Consumables',              color: '#7e57a9',
+          blurb: 'Day-to-day consumables that keep a laboratory running.' },
+        { name: 'Electronics & Test Equipment', color: '#e95824',
+          blurb: 'Meters, sensors, power supplies and electronic test instruments.' },
+        { name: 'Specialised Instruments',      color: '#c9437d',
+          blurb: 'Purpose-built analytical and monitoring instruments sourced to specification.' },
+        { name: '3D Printers & STEAM',          color: '#4b5fc4',
+          blurb: 'FDM 3D printers for STEAM classrooms, design technology workshops and rapid prototyping.' }
+    ];
+
+    var PLACEHOLDER =
+        '<svg class="ph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round"><path d="M24 8h16v14l10 28a4 4 0 0 1-4 6H22a4 4 0 0 1-4-6l10-28z"/>' +
+        '<line x1="24" y1="8" x2="40" y2="8"/><line x1="22" y1="38" x2="42" y2="38"/></svg>';
+
+    var CURVE =
+        '<svg class="cover-curve" viewBox="0 0 90 8" aria-hidden="true">' +
+        '<path d="M2 6 Q 45 -2 88 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+
+    var sheetsEl  = document.getElementById('sheets');
+    var selectEl  = document.getElementById('sectionSelect');
+    var photoEl   = document.getElementById('photoSelect');
+    var countEl   = document.getElementById('countLabel');
+
+    function esc (s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function fmtDate (d) {
+        var m = ['January','February','March','April','May','June','July',
+                 'August','September','October','November','December'];
+        return m[d.getMonth()] + ' ' + d.getFullYear();
+    }
+
+    /* Group products by section, keeping SECTIONS order. */
+    function grouped () {
+        var byCat = {};
+        DATA.products.forEach(function (p) {
+            (byCat[p.category] = byCat[p.category] || []).push(p);
+        });
+        return SECTIONS
+            .filter(function (s) { return byCat[s.name] && byCat[s.name].length; })
+            .map(function (s) {
+                var items = byCat[s.name].slice().sort(function (a, b) {
+                    return a.sku.localeCompare(b.sku, 'en', { numeric: true });
+                });
+                return {
+                    name: s.name, color: s.color, blurb: s.blurb, items: items,
+                    from: items[0].sku, to: items[items.length - 1].sku
+                };
+            });
+    }
+
+    /* Layout density follows how much specification text the section carries. */
+    function layoutFor (items) {
+        var withSpec = items.filter(function (p) { return p.spec; });
+        if (!withSpec.length) return { cls: 'compact', per: 20 };
+        var avg = withSpec.reduce(function (n, p) { return n + p.spec.length; }, 0) / withSpec.length;
+        var share = withSpec.length / items.length;
+        if (share < 0.4)  return { cls: 'compact', per: 20 };
+        if (avg > 190)    return { cls: 'detail2', per: 6  };
+        return { cls: 'detail3', per: 12 };
+    }
+
+    function chunk (arr, n) {
+        var out = [];
+        for (var i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
+        return out;
+    }
+
+    function head (section) {
+        return '<div class="sheet-head">' +
+               '<div class="wordmark">Lab<em>wise</em> Trading cc</div>' +
+               '<div class="section-name">' + esc(section || 'Product catalogue') + '</div>' +
+               '</div>';
+    }
+
+    function foot () {
+        return '<div class="sheet-foot">' +
+               '<span>All items <strong>P.O.R</strong> — price on request. Quotation valid 30 days.</span>' +
+               '<span>' + esc(COMPANY.phone || '') + ' · ' + esc(COMPANY.email || '') + '</span>' +
+               '</div>';
+    }
+
+    function itemHTML (p, showPhotos) {
+        var img = (showPhotos && p.imageUrl)
+            ? '<img src=".' + esc(p.imageUrl) + '" alt="" loading="lazy">'
+            : PLACEHOLDER;
+        return '<article class="item">' +
+               (showPhotos ? '<div class="item-img">' + img + '</div>' : '') +
+               '<div class="item-body">' +
+                 '<div class="item-sku">' + esc(p.sku) + '</div>' +
+                 '<h3 class="item-name">' + esc(p.name) + '</h3>' +
+                 (p.spec ? '<div class="item-spec"><b>Specification</b>' + esc(p.spec) + '</div>' : '') +
+                 '<div class="item-por">P.O.R · per ' + esc(p.unit || 'each') + '</div>' +
+               '</div></article>';
+    }
+
+    function coverHTML (groups, total) {
+        return '<section class="sheet cover">' +
+            '<div class="cover-top">' +
+              '<div class="cover-mark">Lab<em>wise</em></div>' + CURVE +
+              '<div class="cover-kicker">Trading cc · Namibia</div>' +
+              '<h1 class="cover-title">Product<br>Catalogue</h1>' +
+              '<p class="cover-sub">Laboratory equipment, scientific instruments, anatomical models and ' +
+                'STEAM solutions for schools, universities, mining and analytical laboratories, ' +
+                'clinics and research institutions across all fourteen regions.</p>' +
+              '<div class="cover-stats">' +
+                '<div><span>' + total + '</span><small>Products listed</small></div>' +
+                '<div><span>' + groups.length + '</span><small>Product sections</small></div>' +
+                '<div><span>' + fmtDate(TODAY).split(' ')[1] + '</span><small>Edition</small></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cover-foot">' +
+              '<div><b>Telephone / WhatsApp</b>' + esc(COMPANY.phone || '') + '</div>' +
+              '<div><b>Email</b>' + esc(COMPANY.email || '') + '</div>' +
+              '<div><b>Web</b>' + esc(COMPANY.website || '') + '</div>' +
+              '<div><b>Issued</b>' + fmtDate(TODAY) + '</div>' +
+            '</div>' +
+        '</section>';
+    }
+
+    function contentsHTML (groups, total) {
+        var rows = groups.map(function (g) {
+            return '<li>' +
+                '<span class="swatch" style="background:' + g.color + '"></span>' +
+                '<span><span class="name">' + esc(g.name) + '</span><br>' +
+                '<span class="codes">' + esc(g.from) + ' – ' + esc(g.to) + '</span></span>' +
+                '<span class="dots"></span>' +
+                '<span class="n">' + g.items.length + ' items</span>' +
+            '</li>';
+        }).join('');
+
+        return '<section class="sheet">' + head('Contents') +
+            '<h2 class="page-title">What we supply</h2>' +
+            '<p class="page-lede">This catalogue lists ' + total + ' products across ' + groups.length +
+              ' sections. Every item carries a Labwise product code — quote that code on your enquiry ' +
+              'and we will return a formal written quotation, normally within one business day.</p>' +
+            '<ul class="toc">' + rows + '</ul>' +
+            '<div class="notebox">' +
+              '<h3>Reading this catalogue</h3>' +
+              '<p><strong>Pricing.</strong> Items are listed as P.O.R — price on request. Pricing depends on ' +
+                'quantity, specification, delivery point and prevailing exchange rates, so it is confirmed ' +
+                'on a formal quotation rather than printed here.</p>' +
+              '<p><strong>Specifications.</strong> Where a range of sizes or capacities is listed, each is ' +
+                'available separately. State the size you need when you enquire.</p>' +
+              '<p><strong>Availability.</strong> Stock and indent items are both shown. Lead times are ' +
+                'confirmed per line on your quotation.</p>' +
+            '</div>' +
+            foot() + '</section>';
+    }
+
+    function dividerHTML (g, index) {
+        return '<section class="sheet divider">' + head(g.name) +
+            '<div class="divider-inner">' +
+              '<div class="divider-num" style="color:' + g.color + '">' +
+                String(index).padStart(2, '0') + '</div>' +
+              '<div class="divider-bar" style="background:' + g.color + '"></div>' +
+              '<h2 class="divider-name">' + esc(g.name) + '</h2>' +
+              '<div class="divider-meta">' + g.items.length + ' products · codes ' +
+                esc(g.from) + ' – ' + esc(g.to) + '</div>' +
+              '<p class="divider-desc">' + esc(g.blurb) + '</p>' +
+            '</div>' + foot() + '</section>';
+    }
+
+    function orderHTML () {
+        return '<section class="sheet">' + head('How to order') +
+            '<h2 class="page-title">How to order</h2>' +
+            '<p class="page-lede">Four steps from this catalogue to delivery.</p>' +
+            '<div class="order-grid">' +
+              '<div class="order-step"><i>01</i><h4>Send us the codes</h4>' +
+                '<p>List the Labwise codes, the size or specification you need and the quantity. ' +
+                'Email, WhatsApp or the quote builder on our website all reach the same desk.</p></div>' +
+              '<div class="order-step"><i>02</i><h4>We quote in writing</h4>' +
+                '<p>You receive a formal quotation with unit pricing, lead time and delivery cost, ' +
+                'normally within one business day.</p></div>' +
+              '<div class="order-step"><i>03</i><h4>Confirm the order</h4>' +
+                '<p>Return a signed quotation or an official purchase order. We accept institutional ' +
+                'purchase orders from schools, directorates and registered companies.</p></div>' +
+              '<div class="order-step"><i>04</i><h4>Delivery and handover</h4>' +
+                '<p>We deliver to all fourteen regions, check the consignment against the order on ' +
+                'arrival, and hand over with the delivery note signed off.</p></div>' +
+            '</div>' +
+            '<div class="contact-panel">' +
+              '<div class="contact-lede">Tell us what your laboratory needs.</div>' +
+              '<div><b>Telephone / WhatsApp</b><span>' + esc(COMPANY.phone || '') + '</span></div>' +
+              '<div><b>Email</b><span>' + esc(COMPANY.email || '') +
+                (COMPANY.emailSecondary ? '<br>' + esc(COMPANY.emailSecondary) : '') + '</span></div>' +
+              '<div><b>Web</b><span>' + esc(COMPANY.website || '') + '</span></div>' +
+            '</div>' +
+            foot() + '</section>';
+    }
+
+    function render () {
+        var wanted     = selectEl.value;
+        var showPhotos = photoEl.value === 'on';
+        var groups     = grouped();
+        var shown      = wanted === 'all'
+            ? groups
+            : groups.filter(function (g) { return g.name === wanted; });
+
+        var total = shown.reduce(function (n, g) { return n + g.items.length; }, 0);
+        var html  = [coverHTML(shown, total), contentsHTML(shown, total)];
+
+        shown.forEach(function (g, i) {
+            html.push(dividerHTML(g, i + 1));
+            var layout = layoutFor(g.items);
+            var per    = showPhotos ? layout.per : Math.round(layout.per * 1.6);
+            chunk(g.items, per).forEach(function (page) {
+                html.push('<section class="sheet">' + head(g.name) +
+                    '<div class="grid ' + layout.cls + '">' +
+                      page.map(function (p) { return itemHTML(p, showPhotos); }).join('') +
+                    '</div>' + foot() + '</section>');
+            });
+        });
+
+        html.push(orderHTML());
+        sheetsEl.innerHTML = html.join('');
+        countEl.textContent = total + ' products · ' +
+            sheetsEl.querySelectorAll('.sheet').length + ' pages';
+    }
+
+    grouped().forEach(function (g) {
+        var o = document.createElement('option');
+        o.value = g.name;
+        o.textContent = g.name + ' (' + g.items.length + ')';
+        selectEl.appendChild(o);
+    });
+
+    /* ?section=Microscopes&photos=off — link straight to one section. */
+    var params = new URLSearchParams(location.search);
+    var wantSection = params.get('section');
+    if (wantSection) {
+        var match = Array.prototype.find.call(selectEl.options, function (o) {
+            return o.value.toLowerCase() === wantSection.toLowerCase();
+        });
+        if (match) selectEl.value = match.value;
+    }
+    if (params.get('photos') === 'off') photoEl.value = 'off';
+
+    selectEl.addEventListener('change', render);
+    photoEl.addEventListener('change', render);
+    document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+    render();
+})();
+</script>
+</body>
+</html>
