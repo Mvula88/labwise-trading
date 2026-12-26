@@ -3163,7 +3163,7 @@ input.error, textarea.error, select.error {
 .lwc-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 
 /* Categories */
-.lwc-side { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; padding-bottom: 12px; }
+.lwc-side { padding-bottom: 12px; }
 .lwc-side-title { font-family: var(--sans, Inter, sans-serif); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #4a5b70; margin: 6px 12px 10px; }
 .lwc-side-title--2 { margin-top: 26px; padding-top: 22px; border-top: 1px solid #e3e7ee; margin-left: 0; margin-right: 0; padding-left: 12px; }
 .lwc-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
